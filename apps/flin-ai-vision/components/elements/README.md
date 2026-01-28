@@ -1,0 +1,1 @@
+Shadcn UI Elements 가 아닌 커스텀 컴포넌트들을 모아둔 디렉터리입니다.  

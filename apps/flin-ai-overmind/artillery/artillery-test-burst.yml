@@ -1,0 +1,57 @@
+# =============================================================================
+# Artillery 동시 요청 폭주 테스트 설정
+# =============================================================================
+# 
+# 목적: 동시에 많은 요청이 들어올 때 연결 풀 경쟁 및 502 에러 발생 확인
+# 
+# 실행 방법 (artillery 디렉토리에서):
+#   export STAGE_URL="http://your-stage-server.com"
+#   export FLIN_AUTH_TOKEN="your-auth-token"
+#   pnpm exec artillery run artillery-test-burst.yml
+# 
+# 또는 프로젝트 루트에서:
+#   pnpm exec artillery run artillery/artillery-test-burst.yml
+# 
+# 주의사항:
+#   - 이 테스트는 서버에 매우 높은 부하를 줍니다
+#   - 프로덕션 환경에서는 절대 사용하지 마세요
+#   - 테스트 후 서버 상태를 확인하세요
+# 
+# =============================================================================
+
+config:
+  target: "{{ $processEnvironment.STAGE_URL }}"
+  
+  # 짧은 시간에 많은 요청 폭주
+  phases:
+    - duration: 10
+      arrivalRate: 1
+      name: "Warm up"
+    
+    # 폭주: 초당 30개 요청 (연결 풀 30개 초과)
+    - duration: 30
+      arrivalRate: 30  # DB 연결 풀(max: 30)을 초과하는 부하
+      name: "Burst Load"
+    
+    # 회복: 부하 감소 후 서버 회복 확인
+    - duration: 30
+      arrivalRate: 5
+      name: "Recovery"
+
+  defaults:
+    headers:
+      X-Flin-Auth: "{{ $processEnvironment.FLIN_AUTH_TOKEN }}"
+  
+  processor: "./artillery-processor.js"
+  plugins:
+    expect: {}
+
+scenarios:
+  - name: "Concurrent Request Burst Test"
+    weight: 100
+    flow:
+      - get:
+          url: "/youtube-video-info/7CPoGEs-Lt0?skipRawVideoInfoWhenCollected=true"
+          expect:
+            - statusCode: [200, 502]  # 502도 허용 (연결 풀 고갈 시)
+

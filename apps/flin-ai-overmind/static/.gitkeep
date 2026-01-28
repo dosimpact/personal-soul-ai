@@ -1,0 +1,2 @@
+# This file ensures the static directory is included in Git
+# Used for storing cached YouTube frame captures 

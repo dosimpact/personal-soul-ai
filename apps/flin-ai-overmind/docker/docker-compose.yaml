@@ -1,0 +1,40 @@
+version: "3.8"
+
+services:
+  flin-ai-overmind:
+    container_name: flin-ai-overmind
+    image: ehdudtkatka/flin-ai-overmind:2.4.9
+    ports:
+      - "${PORT:-4000}:${PORT:-4000}"
+    environment:
+      - NODE_ENV=production
+      - PORT=${PORT:-4000}
+      - RAW_DB_HOST=${RAW_DB_HOST:-localhost}
+      - RAW_DB_PORT=${RAW_DB_PORT:-5432}
+      - RAW_DB_USERNAME=${RAW_DB_USERNAME:-postgres}
+      - RAW_DB_PASSWORD=${RAW_DB_PASSWORD}
+      - RAW_DB_DATABASE=${RAW_DB_DATABASE:-postgres}
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - OPENAI_MODEL=${OPENAI_MODEL:-gpt-4.1-nano}
+      - OPENAI_MAX_TOKENS=${OPENAI_MAX_TOKENS:-32768}
+      - FLIN_SECRET_KEY=${FLIN_SECRET_KEY}
+    volumes:
+      - youtube_subtitles_data:/app/temp_subtitles
+    restart: unless-stopped
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "curl",
+          "-f",
+          "http://localhost:${PORT:-4000}/youtube-script/health",
+        ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+
+volumes:
+  youtube_subtitles_data:
+    driver: local
+# docker-compose down && docker-compose up -d

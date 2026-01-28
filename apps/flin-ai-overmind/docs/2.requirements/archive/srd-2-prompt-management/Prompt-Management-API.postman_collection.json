@@ -1,0 +1,201 @@
+{
+  "info": {
+    "name": "Prompt Management API",
+    "description": "YouTube 스크립트 요약 시스템의 프롬프트 관리 API 컬렉션",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "프롬프트 조회",
+      "item": [
+        {
+          "name": "모든 프롬프트 조회",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/prompt-management",
+              "host": ["{{baseUrl}}"],
+              "path": ["prompt-management"]
+            },
+            "description": "모든 프롬프트 버전을 조회합니다."
+          },
+          "response": []
+        },
+        {
+          "name": "특정 버전으로 필터링 조회",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/prompt-management?prompt_version=v1.0",
+              "host": ["{{baseUrl}}"],
+              "path": ["prompt-management"],
+              "query": [
+                {
+                  "key": "prompt_version",
+                  "value": "v1.0",
+                  "description": "조회할 프롬프트 버전"
+                }
+              ]
+            },
+            "description": "특정 프롬프트 버전으로 필터링하여 조회합니다."
+          },
+          "response": []
+        }
+      ],
+      "description": "프롬프트 조회 관련 API"
+    },
+    {
+      "name": "프롬프트 저장/업데이트 (Upsert)",
+      "item": [
+        {
+          "name": "POST - 프롬프트 Upsert",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"prompt_version\": \"v1.0\",\n  \"summary_3line_system_prompt\": \"YouTube 동영상을 3줄로 요약해주세요. 핵심 내용만 간결하게 정리해주세요.\",\n  \"summary_general_system_prompt\": \"YouTube 동영상의 주요 내용을 요약해주세요. 전체적인 맥락을 유지하면서 중요한 포인트들을 포함해주세요.\",\n  \"summary_article_system_prompt\": \"아티클 형태로 YouTube 동영상을 요약해주세요. 제목, 소제목, 본문 구조로 정리해주세요.\",\n  \"summary_qna_system_prompt\": \"YouTube 동영상 내용을 Q&A 형태로 정리해주세요. 주요 질문과 답변으로 구성해주세요.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/prompt-management",
+              "host": ["{{baseUrl}}"],
+              "path": ["prompt-management"]
+            },
+            "description": "POST 메서드로 프롬프트를 저장하거나 업데이트합니다. 기존 버전이 있으면 업데이트하고, 없으면 새로 생성합니다."
+          },
+          "response": []
+        },
+        {
+          "name": "PUT - 프롬프트 Upsert",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"prompt_version\": \"v1.0\",\n  \"summary_3line_system_prompt\": \"YouTube 동영상을 3줄로 요약해주세요. 핵심 내용만 간결하게 정리해주세요.\",\n  \"summary_general_system_prompt\": \"YouTube 동영상의 주요 내용을 요약해주세요. 전체적인 맥락을 유지하면서 중요한 포인트들을 포함해주세요.\",\n  \"summary_article_system_prompt\": \"아티클 형태로 YouTube 동영상을 요약해주세요. 제목, 소제목, 본문 구조로 정리해주세요.\",\n  \"summary_qna_system_prompt\": \"YouTube 동영상 내용을 Q&A 형태로 정리해주세요. 주요 질문과 답변으로 구성해주세요.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/prompt-management/upsert",
+              "host": ["{{baseUrl}}"],
+              "path": ["prompt-management", "upsert"]
+            },
+            "description": "PUT 메서드로 프롬프트를 저장하거나 업데이트합니다. 기존 버전이 있으면 업데이트하고, 없으면 새로 생성합니다."
+          },
+          "response": []
+        }
+      ],
+      "description": "프롬프트 저장/업데이트 관련 API"
+    },
+    {
+      "name": "테스트 시나리오",
+      "item": [
+        {
+          "name": "새 프롬프트 생성 테스트",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"prompt_version\": \"test-v1.0\",\n  \"summary_3line_system_prompt\": \"테스트용 3줄 요약 프롬프트\",\n  \"summary_general_system_prompt\": \"테스트용 일반 요약 프롬프트\",\n  \"summary_article_system_prompt\": \"테스트용 아티클 요약 프롬프트\",\n  \"summary_qna_system_prompt\": \"테스트용 Q&A 요약 프롬프트\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/prompt-management",
+              "host": ["{{baseUrl}}"],
+              "path": ["prompt-management"]
+            },
+            "description": "새로운 프롬프트 버전을 생성하는 테스트"
+          },
+          "response": []
+        },
+        {
+          "name": "기존 프롬프트 업데이트 테스트",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"prompt_version\": \"test-v1.0\",\n  \"summary_3line_system_prompt\": \"업데이트된 테스트용 3줄 요약 프롬프트\",\n  \"summary_general_system_prompt\": \"업데이트된 테스트용 일반 요약 프롬프트\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/prompt-management/upsert",
+              "host": ["{{baseUrl}}"],
+              "path": ["prompt-management", "upsert"]
+            },
+            "description": "기존 프롬프트 버전을 업데이트하는 테스트"
+          },
+          "response": []
+        },
+        {
+          "name": "업데이트 후 조회 테스트",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/prompt-management?prompt_version=test-v1.0",
+              "host": ["{{baseUrl}}"],
+              "path": ["prompt-management"],
+              "query": [
+                {
+                  "key": "prompt_version",
+                  "value": "test-v1.0"
+                }
+              ]
+            },
+            "description": "업데이트된 프롬프트를 조회하여 변경사항을 확인하는 테스트"
+          },
+          "response": []
+        }
+      ],
+      "description": "API 테스트 시나리오"
+    }
+  ]
+}

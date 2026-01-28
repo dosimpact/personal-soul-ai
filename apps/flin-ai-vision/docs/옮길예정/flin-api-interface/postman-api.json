@@ -1,0 +1,2325 @@
+{
+  "info": {
+    "_postman_id": "d7e2d3a2-3f9a-4c3e-9c1d-ps-ysd-api",
+    "name": "YouTube Script Downloader API (src controllers)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Generated from NestJS controllers under src/. Grouped by module."
+  },
+  "variable": [{ "key": "baseUrl", "value": "http://localhost:4000" }],
+  "item": [
+    {
+      "name": "Root",
+      "item": [
+        {
+          "name": "GET /",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/",
+              "host": ["{{baseUrl}}"],
+              "path": [""],
+              "protocol": "http"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "AI Service",
+      "item": [
+        {
+          "name": "GET /ai-service/status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/ai-service/status",
+              "host": ["{{baseUrl}}"],
+              "path": ["ai-service", "status"]
+            }
+          }
+        },
+        {
+          "name": "GET /ai-service/stream-object-test (SSE)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/ai-service/stream-object-test",
+              "host": ["{{baseUrl}}"],
+              "path": ["ai-service", "stream-object-test"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "YouTube Collector V2",
+      "item": [
+        {
+          "name": "Script",
+          "item": [
+            {
+              "name": "GET /youtube-collector-v2/script/download",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/youtube-collector-v2/script/download?url={{url}}&langs={{langs}}&usingSaveDB={{usingSaveDB}}&onlyFromDB={{onlyFromDB}}",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["youtube-collector-v2", "script", "download"],
+                  "query": [
+                    {
+                      "key": "url",
+                      "value": "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+                    },
+                    { "key": "langs", "value": "ko,en", "disabled": true },
+                    {
+                      "key": "usingSaveDB",
+                      "value": "false",
+                      "disabled": true
+                    },
+                    { "key": "onlyFromDB", "value": "false", "disabled": true }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "GET /youtube-collector-v2/script/collect-and-save",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/youtube-collector-v2/script/collect-and-save?videoId={{videoId}}&langs={{langs}}",
+                  "host": ["{{baseUrl}}"],
+                  "path": [
+                    "youtube-collector-v2",
+                    "script",
+                    "collect-and-save"
+                  ],
+                  "query": [
+                    { "key": "videoId", "value": "dQw4w9WgXcQ" },
+                    { "key": "langs", "value": "ko,en", "disabled": true }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "GET /youtube-collector-v2/script/:videoId",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/youtube-collector-v2/script/:videoId?language={{language}}",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["youtube-collector-v2", "script", ":videoId"],
+                  "query": [
+                    { "key": "language", "value": "ko", "disabled": true }
+                  ],
+                  "variable": [{ "key": "videoId", "value": "dQw4w9WgXcQ" }]
+                }
+              }
+            },
+            {
+              "name": "GET /youtube-collector-v2/script/:videoId/statistics",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/youtube-collector-v2/script/:videoId/statistics",
+                  "host": ["{{baseUrl}}"],
+                  "path": [
+                    "youtube-collector-v2",
+                    "script",
+                    ":videoId",
+                    "statistics"
+                  ],
+                  "variable": [{ "key": "videoId", "value": "dQw4w9WgXcQ" }]
+                }
+              }
+            },
+            {
+              "name": "GET /youtube-collector-v2/script/:videoId/available-languages",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/youtube-collector-v2/script/:videoId/available-languages",
+                  "host": ["{{baseUrl}}"],
+                  "path": [
+                    "youtube-collector-v2",
+                    "script",
+                    ":videoId",
+                    "available-languages"
+                  ],
+                  "variable": [{ "key": "videoId", "value": "dQw4w9WgXcQ" }]
+                }
+              }
+            },
+            {
+              "name": "GET /youtube-collector-v2/script/:videoId/convert",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/youtube-collector-v2/script/:videoId/convert?language={{language}}&format={{format}}",
+                  "host": ["{{baseUrl}}"],
+                  "path": [
+                    "youtube-collector-v2",
+                    "script",
+                    ":videoId",
+                    "convert"
+                  ],
+                  "query": [
+                    { "key": "language", "value": "ko" },
+                    { "key": "format", "value": "srt" }
+                  ],
+                  "variable": [{ "key": "videoId", "value": "dQw4w9WgXcQ" }]
+                }
+              }
+            },
+            {
+              "name": "GET /youtube-collector-v2/script/search",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/youtube-collector-v2/script/search?q={{q}}&video_id={{video_id}}&language={{language}}&script_type={{script_type}}",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["youtube-collector-v2", "script", "search"],
+                  "query": [
+                    { "key": "q", "value": "NestJS" },
+                    { "key": "video_id", "value": "", "disabled": true },
+                    { "key": "language", "value": "", "disabled": true },
+                    { "key": "script_type", "value": "", "disabled": true }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Frame",
+          "item": [
+            {
+              "name": "GET /youtube-collector-v2/frame/thumbnail",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/youtube-collector-v2/frame/thumbnail?url={{url}}&usingSaveDB={{usingSaveDB}}&onlyFromDB={{onlyFromDB}}",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["youtube-collector-v2", "frame", "thumbnail"],
+                  "query": [
+                    {
+                      "key": "url",
+                      "value": "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+                    },
+                    {
+                      "key": "usingSaveDB",
+                      "value": "false",
+                      "disabled": true
+                    },
+                    { "key": "onlyFromDB", "value": "false", "disabled": true }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "GET /youtube-collector-v2/frame/capture",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/youtube-collector-v2/frame/capture?url={{url}}&time={{time}}&type={{type}}&usingSaveDB={{usingSaveDB}}&onlyFromDB={{onlyFromDB}}",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["youtube-collector-v2", "frame", "capture"],
+                  "query": [
+                    {
+                      "key": "url",
+                      "value": "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+                    },
+                    { "key": "time", "value": "30" },
+                    { "key": "type", "value": "custom", "disabled": true },
+                    {
+                      "key": "usingSaveDB",
+                      "value": "false",
+                      "disabled": true
+                    },
+                    { "key": "onlyFromDB", "value": "false", "disabled": true }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "GET /youtube-collector-v2/frame/:videoId",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/youtube-collector-v2/frame/:videoId?frame_type={{frame_type}}",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["youtube-collector-v2", "frame", ":videoId"],
+                  "query": [
+                    { "key": "frame_type", "value": "", "disabled": true }
+                  ],
+                  "variable": [{ "key": "videoId", "value": "dQw4w9WgXcQ" }]
+                }
+              }
+            },
+            {
+              "name": "GET /youtube-collector-v2/frame/:videoId/statistics",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/youtube-collector-v2/frame/:videoId/statistics",
+                  "host": ["{{baseUrl}}"],
+                  "path": [
+                    "youtube-collector-v2",
+                    "frame",
+                    ":videoId",
+                    "statistics"
+                  ],
+                  "variable": [{ "key": "videoId", "value": "dQw4w9WgXcQ" }]
+                }
+              }
+            },
+            {
+              "name": "GET /youtube-collector-v2/frame/storage/usage",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/youtube-collector-v2/frame/storage/usage",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["youtube-collector-v2", "frame", "storage", "usage"]
+                }
+              }
+            },
+            {
+              "name": "GET /youtube-collector-v2/frame/storage/cleanup",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/youtube-collector-v2/frame/storage/cleanup?daysToKeep={{daysToKeep}}",
+                  "host": ["{{baseUrl}}"],
+                  "path": [
+                    "youtube-collector-v2",
+                    "frame",
+                    "storage",
+                    "cleanup"
+                  ],
+                  "query": [
+                    { "key": "daysToKeep", "value": "30", "disabled": true }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Video",
+          "item": [
+            {
+              "name": "GET /youtube-collector-v2/video/info",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/youtube-collector-v2/video/info?url={{url}}&usingSaveDB={{usingSaveDB}}&onlyFromDB={{onlyFromDB}}",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["youtube-collector-v2", "video", "info"],
+                  "query": [
+                    {
+                      "key": "url",
+                      "value": "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+                    },
+                    {
+                      "key": "usingSaveDB",
+                      "value": "false",
+                      "disabled": true
+                    },
+                    { "key": "onlyFromDB", "value": "false", "disabled": true }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "GET /youtube-collector-v2/video/:videoId/statistics",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/youtube-collector-v2/video/:videoId/statistics?usingSaveDB={{usingSaveDB}}&onlyFromDB={{onlyFromDB}}",
+                  "host": ["{{baseUrl}}"],
+                  "path": [
+                    "youtube-collector-v2",
+                    "video",
+                    ":videoId",
+                    "statistics"
+                  ],
+                  "query": [
+                    {
+                      "key": "usingSaveDB",
+                      "value": "false",
+                      "disabled": true
+                    },
+                    { "key": "onlyFromDB", "value": "false", "disabled": true }
+                  ],
+                  "variable": [{ "key": "videoId", "value": "dQw4w9WgXcQ" }]
+                }
+              }
+            },
+            {
+              "name": "GET /youtube-collector-v2/video/search",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/youtube-collector-v2/video/search?q={{q}}&maxResults={{maxResults}}&channel_id={{channel_id}}&date_from={{date_from}}&date_to={{date_to}}&usingSaveDB={{usingSaveDB}}&onlyFromDB={{onlyFromDB}}",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["youtube-collector-v2", "video", "search"],
+                  "query": [
+                    { "key": "q", "value": "NestJS tutorial" },
+                    { "key": "maxResults", "value": "25", "disabled": true },
+                    { "key": "channel_id", "value": "", "disabled": true },
+                    { "key": "date_from", "value": "", "disabled": true },
+                    { "key": "date_to", "value": "", "disabled": true },
+                    {
+                      "key": "usingSaveDB",
+                      "value": "false",
+                      "disabled": true
+                    },
+                    { "key": "onlyFromDB", "value": "false", "disabled": true }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Channel",
+          "item": [
+            {
+              "name": "GET /youtube-collector-v2/channel/info",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/youtube-collector-v2/channel/info?url={{url}}&usingSaveDB={{usingSaveDB}}&onlyFromDB={{onlyFromDB}}",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["youtube-collector-v2", "channel", "info"],
+                  "query": [
+                    {
+                      "key": "url",
+                      "value": "https://www.youtube.com/channel/UC_x5XG1OV2P6uZZ5FSM9Ttw"
+                    },
+                    {
+                      "key": "usingSaveDB",
+                      "value": "false",
+                      "disabled": true
+                    },
+                    { "key": "onlyFromDB", "value": "false", "disabled": true }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "GET /youtube-collector-v2/channel/:channelId/videos",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/youtube-collector-v2/channel/:channelId/videos?maxResults={{maxResults}}&pageToken={{pageToken}}&usingSaveDB={{usingSaveDB}}&onlyFromDB={{onlyFromDB}}",
+                  "host": ["{{baseUrl}}"],
+                  "path": [
+                    "youtube-collector-v2",
+                    "channel",
+                    ":channelId",
+                    "videos"
+                  ],
+                  "query": [
+                    { "key": "maxResults", "value": "50", "disabled": true },
+                    { "key": "pageToken", "value": "", "disabled": true },
+                    {
+                      "key": "usingSaveDB",
+                      "value": "false",
+                      "disabled": true
+                    },
+                    { "key": "onlyFromDB", "value": "false", "disabled": true }
+                  ],
+                  "variable": [
+                    { "key": "channelId", "value": "UC_x5XG1OV2P6uZZ5FSM9Ttw" }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "GET /youtube-collector-v2/channel/:channelId/statistics",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/youtube-collector-v2/channel/:channelId/statistics?usingSaveDB={{usingSaveDB}}&onlyFromDB={{onlyFromDB}}",
+                  "host": ["{{baseUrl}}"],
+                  "path": [
+                    "youtube-collector-v2",
+                    "channel",
+                    ":channelId",
+                    "statistics"
+                  ],
+                  "query": [
+                    {
+                      "key": "usingSaveDB",
+                      "value": "false",
+                      "disabled": true
+                    },
+                    { "key": "onlyFromDB", "value": "false", "disabled": true }
+                  ],
+                  "variable": [
+                    { "key": "channelId", "value": "UC_x5XG1OV2P6uZZ5FSM9Ttw" }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "GET /youtube-collector-v2/channel/search",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/youtube-collector-v2/channel/search?q={{q}}&maxResults={{maxResults}}&usingSaveDB={{usingSaveDB}}&onlyFromDB={{onlyFromDB}}",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["youtube-collector-v2", "channel", "search"],
+                  "query": [
+                    { "key": "q", "value": "Google Developers" },
+                    { "key": "maxResults", "value": "25", "disabled": true },
+                    {
+                      "key": "usingSaveDB",
+                      "value": "false",
+                      "disabled": true
+                    },
+                    { "key": "onlyFromDB", "value": "false", "disabled": true }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "API",
+          "item": [
+            {
+              "name": "GET /youtube-collector-v2/api/validate-key",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/youtube-collector-v2/api/validate-key",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["youtube-collector-v2", "api", "validate-key"]
+                }
+              }
+            },
+            {
+              "name": "GET /youtube-collector-v2/api/extract-channel-id",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/youtube-collector-v2/api/extract-channel-id?url={{url}}",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["youtube-collector-v2", "api", "extract-channel-id"],
+                  "query": [
+                    {
+                      "key": "url",
+                      "value": "https://www.youtube.com/channel/UC_x5XG1OV2P6uZZ5FSM9Ttw"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "GET /youtube-collector-v2/api/quota",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/youtube-collector-v2/api/quota",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["youtube-collector-v2", "api", "quota"]
+                }
+              }
+            },
+            {
+              "name": "GET /youtube-collector-v2/api/status",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/youtube-collector-v2/api/status",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["youtube-collector-v2", "api", "status"]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "YouTube Collector",
+      "item": [
+        {
+          "name": "Script",
+          "item": [
+            {
+              "name": "GET /youtube-script/download",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/youtube-script/download?url={{url}}&langs={{langs}}",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["youtube-script", "download"],
+                  "query": [
+                    {
+                      "key": "url",
+                      "value": "https://www.youtube.com/watch?v=RzVABPt9f-g"
+                    },
+                    { "key": "langs", "value": "ko,en", "disabled": true }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "GET /youtube-script/collect-and-save",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/youtube-script/collect-and-save?videoId={{videoId}}&langs={{langs}}",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["youtube-script", "collect-and-save"],
+                  "query": [
+                    { "key": "videoId", "value": "dQw4w9WgXcQ" },
+                    { "key": "langs", "value": "ko,en", "disabled": true }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "API",
+          "item": [
+            {
+              "name": "GET /youtube-api/validate-key",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/youtube-api/validate-key",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["youtube-api", "validate-key"]
+                }
+              }
+            },
+            {
+              "name": "GET /youtube-api/channel/:channelId/videos",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/youtube-api/channel/:channelId/videos?maxResults={{maxResults}}&pageToken={{pageToken}}",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["youtube-api", "channel", ":channelId", "videos"],
+                  "query": [
+                    { "key": "maxResults", "value": "50", "disabled": true },
+                    { "key": "pageToken", "value": "", "disabled": true }
+                  ],
+                  "variable": [
+                    { "key": "channelId", "value": "UC_x5XG1OV2P6uZZ5FSM9Ttw" }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "GET /youtube-api/channel/:channelId/videos/all",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/youtube-api/channel/:channelId/videos/all?maxResults={{maxResults}}",
+                  "host": ["{{baseUrl}}"],
+                  "path": [
+                    "youtube-api",
+                    "channel",
+                    ":channelId",
+                    "videos",
+                    "all"
+                  ],
+                  "query": [
+                    { "key": "maxResults", "value": "1000", "disabled": true }
+                  ],
+                  "variable": [
+                    { "key": "channelId", "value": "UC_x5XG1OV2P6uZZ5FSM9Ttw" }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "GET /youtube-api/extract-channel-id",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/youtube-api/extract-channel-id?url={{url}}",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["youtube-api", "extract-channel-id"],
+                  "query": [
+                    {
+                      "key": "url",
+                      "value": "https://www.youtube.com/@GoogleDevelopers"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "GET /youtube-api/channel-info",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/youtube-api/channel-info?url={{url}}",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["youtube-api", "channel-info"],
+                  "query": [
+                    {
+                      "key": "url",
+                      "value": "https://www.youtube.com/@GoogleDevelopers"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Video Info",
+          "item": [
+            {
+              "name": "GET /youtube-video-info/:videoId",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/youtube-video-info/:videoId",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["youtube-video-info", ":videoId"],
+                  "variable": [{ "key": "videoId", "value": "dQw4w9WgXcQ" }]
+                }
+              }
+            },
+            {
+              "name": "POST /youtube-video-info/batch",
+              "request": {
+                "method": "POST",
+                "header": [
+                  { "key": "Content-Type", "value": "application/json" }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"videoIds\": [\"dQw4w9WgXcQ\", \"ScMzIvxBSi4\"]\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/youtube-video-info/batch",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["youtube-video-info", "batch"]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Frame Capture",
+          "item": [
+            {
+              "name": "GET /youtube-frame-capture/capture (image/png)",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/youtube-frame-capture/capture?url={{url}}&time={{time}}&usingSupabaseStorage={{usingSupabaseStorage}}",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["youtube-frame-capture", "capture"],
+                  "query": [
+                    {
+                      "key": "url",
+                      "value": "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+                    },
+                    { "key": "time", "value": "00:00:30" },
+                    {
+                      "key": "usingSupabaseStorage",
+                      "value": "false",
+                      "disabled": true
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "GET /youtube-frame-capture/cache",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/youtube-frame-capture/cache",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["youtube-frame-capture", "cache"]
+                }
+              }
+            },
+            {
+              "name": "GET /youtube-frame-capture/cache/:fileName",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/youtube-frame-capture/cache/:fileName",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["youtube-frame-capture", "cache", ":fileName"],
+                  "variable": [{ "key": "fileName", "value": "example.png" }]
+                }
+              }
+            },
+            {
+              "name": "DELETE /youtube-frame-capture/cache/:fileName",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/youtube-frame-capture/cache/:fileName",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["youtube-frame-capture", "cache", ":fileName"],
+                  "variable": [{ "key": "fileName", "value": "example.png" }]
+                }
+              }
+            },
+            {
+              "name": "DELETE /youtube-frame-capture/cache",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/youtube-frame-capture/cache",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["youtube-frame-capture", "cache"]
+                }
+              }
+            },
+            {
+              "name": "GET /youtube-frame-capture/health",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/youtube-frame-capture/health",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["youtube-frame-capture", "health"]
+                }
+              }
+            },
+            {
+              "name": "GET /youtube-frame-capture/debug",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/youtube-frame-capture/debug?url={{url}}",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["youtube-frame-capture", "debug"],
+                  "query": [
+                    {
+                      "key": "url",
+                      "value": "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Channel",
+          "item": [
+            {
+              "name": "GET /youtube-channel/videos",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/youtube-channel/videos?channelUrl={{channelUrl}}&limit={{limit}}&includeShorts={{includeShorts}}",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["youtube-channel", "videos"],
+                  "query": [
+                    {
+                      "key": "channelUrl",
+                      "value": "https://www.youtube.com/@GoogleDevelopers"
+                    },
+                    { "key": "limit", "value": "20", "disabled": true },
+                    {
+                      "key": "includeShorts",
+                      "value": "true",
+                      "disabled": true
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "GET /youtube-channel/playlist",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/youtube-channel/playlist?playlistUrl={{playlistUrl}}&includeUploadDate={{includeUploadDate}}",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["youtube-channel", "playlist"],
+                  "query": [
+                    {
+                      "key": "playlistUrl",
+                      "value": "https://www.youtube.com/watch?v=4Ii_bVrLPzo&list=PLxxxxx"
+                    },
+                    {
+                      "key": "includeUploadDate",
+                      "value": "true",
+                      "disabled": true
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "YouTube Summarizer",
+      "item": [
+        {
+          "name": "Summary",
+          "item": [
+            {
+              "name": "POST /summary/video",
+              "request": {
+                "method": "POST",
+                "header": [
+                  { "key": "Content-Type", "value": "application/json" }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"videoId\": \"dQw4w9WgXcQ\"\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/summary/video",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["summary", "video"]
+                }
+              }
+            },
+            {
+              "name": "POST /summary/collection/generate",
+              "request": {
+                "method": "POST",
+                "header": [
+                  { "key": "Content-Type", "value": "application/json" }
+                ],
+                "body": { "mode": "raw", "raw": "{}" },
+                "url": {
+                  "raw": "{{baseUrl}}/summary/collection/generate",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["summary", "collection", "generate"]
+                }
+              }
+            },
+            {
+              "name": "GET /summary/collection",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/summary/collection",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["summary", "collection"]
+                }
+              }
+            },
+            {
+              "name": "GET /summary/collection/:id",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/summary/collection/:id",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["summary", "collection", ":id"],
+                  "variable": [{ "key": "id", "value": "1" }]
+                }
+              }
+            },
+            {
+              "name": "DELETE /summary/collection/:id",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/summary/collection/:id",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["summary", "collection", ":id"],
+                  "variable": [{ "key": "id", "value": "1" }]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Seed Data YouTube Channel",
+          "item": [
+            {
+              "name": "GET /seed-data-youtube-channel",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/seed-data-youtube-channel",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["seed-data-youtube-channel"]
+                }
+              }
+            },
+            {
+              "name": "GET /seed-data-youtube-channel/active",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/seed-data-youtube-channel/active",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["seed-data-youtube-channel", "active"]
+                }
+              }
+            },
+            {
+              "name": "GET /seed-data-youtube-channel/:id",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/seed-data-youtube-channel/:id",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["seed-data-youtube-channel", ":id"],
+                  "variable": [{ "key": "id", "value": "1" }]
+                }
+              }
+            },
+            {
+              "name": "GET /seed-data-youtube-channel/channel/:channelUrl",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/seed-data-youtube-channel/channel/:channelUrl",
+                  "host": ["{{baseUrl}}"],
+                  "path": [
+                    "seed-data-youtube-channel",
+                    "channel",
+                    ":channelUrl"
+                  ],
+                  "variable": [
+                    {
+                      "key": "channelUrl",
+                      "value": "https://www.youtube.com/@GoogleDevelopers"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "POST /seed-data-youtube-channel",
+              "request": {
+                "method": "POST",
+                "header": [
+                  { "key": "Content-Type", "value": "application/json" }
+                ],
+                "body": { "mode": "raw", "raw": "{}" },
+                "url": {
+                  "raw": "{{baseUrl}}/seed-data-youtube-channel",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["seed-data-youtube-channel"]
+                }
+              }
+            },
+            {
+              "name": "PATCH /seed-data-youtube-channel/:id",
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  { "key": "Content-Type", "value": "application/json" }
+                ],
+                "body": { "mode": "raw", "raw": "{}" },
+                "url": {
+                  "raw": "{{baseUrl}}/seed-data-youtube-channel/:id",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["seed-data-youtube-channel", ":id"],
+                  "variable": [{ "key": "id", "value": "1" }]
+                }
+              }
+            },
+            {
+              "name": "PATCH /seed-data-youtube-channel/channel/:channelUrl",
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  { "key": "Content-Type", "value": "application/json" }
+                ],
+                "body": { "mode": "raw", "raw": "{}" },
+                "url": {
+                  "raw": "{{baseUrl}}/seed-data-youtube-channel/channel/:channelUrl",
+                  "host": ["{{baseUrl}}"],
+                  "path": [
+                    "seed-data-youtube-channel",
+                    "channel",
+                    ":channelUrl"
+                  ],
+                  "variable": [
+                    {
+                      "key": "channelUrl",
+                      "value": "https://www.youtube.com/@GoogleDevelopers"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "POST /seed-data-youtube-channel/channel/:channelUrl",
+              "request": {
+                "method": "POST",
+                "header": [
+                  { "key": "Content-Type", "value": "application/json" }
+                ],
+                "body": { "mode": "raw", "raw": "{}" },
+                "url": {
+                  "raw": "{{baseUrl}}/seed-data-youtube-channel/channel/:channelUrl",
+                  "host": ["{{baseUrl}}"],
+                  "path": [
+                    "seed-data-youtube-channel",
+                    "channel",
+                    ":channelUrl"
+                  ],
+                  "variable": [
+                    {
+                      "key": "channelUrl",
+                      "value": "https://www.youtube.com/@GoogleDevelopers"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "PATCH /seed-data-youtube-channel/:id/toggle-active",
+              "request": {
+                "method": "PATCH",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/seed-data-youtube-channel/:id/toggle-active",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["seed-data-youtube-channel", ":id", "toggle-active"],
+                  "variable": [{ "key": "id", "value": "1" }]
+                }
+              }
+            },
+            {
+              "name": "DELETE /seed-data-youtube-channel/:id",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/seed-data-youtube-channel/:id",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["seed-data-youtube-channel", ":id"],
+                  "variable": [{ "key": "id", "value": "1" }]
+                }
+              }
+            },
+            {
+              "name": "DELETE /seed-data-youtube-channel/channel/:channelUrl",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/seed-data-youtube-channel/channel/:channelUrl",
+                  "host": ["{{baseUrl}}"],
+                  "path": [
+                    "seed-data-youtube-channel",
+                    "channel",
+                    ":channelUrl"
+                  ],
+                  "variable": [
+                    {
+                      "key": "channelUrl",
+                      "value": "https://www.youtube.com/@GoogleDevelopers"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Raw YouTube Video",
+          "item": [
+            {
+              "name": "GET /raw-youtube-video",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/raw-youtube-video",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["raw-youtube-video"]
+                }
+              }
+            },
+            {
+              "name": "GET /raw-youtube-video/not-collected",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/raw-youtube-video/not-collected",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["raw-youtube-video", "not-collected"]
+                }
+              }
+            },
+            {
+              "name": "GET /raw-youtube-video/collected",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/raw-youtube-video/collected",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["raw-youtube-video", "collected"]
+                }
+              }
+            },
+            {
+              "name": "GET /raw-youtube-video/:id",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/raw-youtube-video/:id",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["raw-youtube-video", ":id"],
+                  "variable": [{ "key": "id", "value": "1" }]
+                }
+              }
+            },
+            {
+              "name": "GET /raw-youtube-video/video/:videoId",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/raw-youtube-video/video/:videoId",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["raw-youtube-video", "video", ":videoId"],
+                  "variable": [{ "key": "videoId", "value": "dQw4w9WgXcQ" }]
+                }
+              }
+            },
+            {
+              "name": "GET /raw-youtube-video/channel/:channelUrl",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/raw-youtube-video/channel/:channelUrl",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["raw-youtube-video", "channel", ":channelUrl"],
+                  "variable": [
+                    {
+                      "key": "channelUrl",
+                      "value": "https://www.youtube.com/@GoogleDevelopers"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "POST /raw-youtube-video",
+              "request": {
+                "method": "POST",
+                "header": [
+                  { "key": "Content-Type", "value": "application/json" }
+                ],
+                "body": { "mode": "raw", "raw": "{}" },
+                "url": {
+                  "raw": "{{baseUrl}}/raw-youtube-video",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["raw-youtube-video"]
+                }
+              }
+            },
+            {
+              "name": "POST /raw-youtube-video/bulk",
+              "request": {
+                "method": "POST",
+                "header": [
+                  { "key": "Content-Type", "value": "application/json" }
+                ],
+                "body": { "mode": "raw", "raw": "[]" },
+                "url": {
+                  "raw": "{{baseUrl}}/raw-youtube-video/bulk",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["raw-youtube-video", "bulk"]
+                }
+              }
+            },
+            {
+              "name": "PATCH /raw-youtube-video/:id",
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  { "key": "Content-Type", "value": "application/json" }
+                ],
+                "body": { "mode": "raw", "raw": "{}" },
+                "url": {
+                  "raw": "{{baseUrl}}/raw-youtube-video/:id",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["raw-youtube-video", ":id"],
+                  "variable": [{ "key": "id", "value": "1" }]
+                }
+              }
+            },
+            {
+              "name": "PATCH /raw-youtube-video/video/:videoId",
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  { "key": "Content-Type", "value": "application/json" }
+                ],
+                "body": { "mode": "raw", "raw": "{}" },
+                "url": {
+                  "raw": "{{baseUrl}}/raw-youtube-video/video/:videoId",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["raw-youtube-video", "video", ":videoId"],
+                  "variable": [{ "key": "videoId", "value": "dQw4w9WgXcQ" }]
+                }
+              }
+            },
+            {
+              "name": "POST /raw-youtube-video/video/:videoId",
+              "request": {
+                "method": "POST",
+                "header": [
+                  { "key": "Content-Type", "value": "application/json" }
+                ],
+                "body": { "mode": "raw", "raw": "{}" },
+                "url": {
+                  "raw": "{{baseUrl}}/raw-youtube-video/video/:videoId",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["raw-youtube-video", "video", ":videoId"],
+                  "variable": [{ "key": "videoId", "value": "dQw4w9WgXcQ" }]
+                }
+              }
+            },
+            {
+              "name": "PATCH /raw-youtube-video/video/:videoId/mark-collected",
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  { "key": "Content-Type", "value": "application/json" }
+                ],
+                "body": { "mode": "raw", "raw": "{\n  \"success\": true\n}" },
+                "url": {
+                  "raw": "{{baseUrl}}/raw-youtube-video/video/:videoId/mark-collected",
+                  "host": ["{{baseUrl}}"],
+                  "path": [
+                    "raw-youtube-video",
+                    "video",
+                    ":videoId",
+                    "mark-collected"
+                  ],
+                  "variable": [{ "key": "videoId", "value": "dQw4w9WgXcQ" }]
+                }
+              }
+            },
+            {
+              "name": "DELETE /raw-youtube-video/:id",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/raw-youtube-video/:id",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["raw-youtube-video", ":id"],
+                  "variable": [{ "key": "id", "value": "1" }]
+                }
+              }
+            },
+            {
+              "name": "DELETE /raw-youtube-video/video/:videoId",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/raw-youtube-video/video/:videoId",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["raw-youtube-video", "video", ":videoId"],
+                  "variable": [{ "key": "videoId", "value": "dQw4w9WgXcQ" }]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Summary Data",
+          "item": [
+            {
+              "name": "GET /summary-data",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/summary-data",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["summary-data"]
+                }
+              }
+            },
+            {
+              "name": "GET /summary-data/:id",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/summary-data/:id",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["summary-data", ":id"],
+                  "variable": [{ "key": "id", "value": "1" }]
+                }
+              }
+            },
+            {
+              "name": "GET /summary-data/video/:videoId",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/summary-data/video/:videoId",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["summary-data", "video", ":videoId"],
+                  "variable": [{ "key": "videoId", "value": "dQw4w9WgXcQ" }]
+                }
+              }
+            },
+            {
+              "name": "POST /summary-data",
+              "request": {
+                "method": "POST",
+                "header": [
+                  { "key": "Content-Type", "value": "application/json" }
+                ],
+                "body": { "mode": "raw", "raw": "{}" },
+                "url": {
+                  "raw": "{{baseUrl}}/summary-data",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["summary-data"]
+                }
+              }
+            },
+            {
+              "name": "PATCH /summary-data/:id",
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  { "key": "Content-Type", "value": "application/json" }
+                ],
+                "body": { "mode": "raw", "raw": "{}" },
+                "url": {
+                  "raw": "{{baseUrl}}/summary-data/:id",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["summary-data", ":id"],
+                  "variable": [{ "key": "id", "value": "1" }]
+                }
+              }
+            },
+            {
+              "name": "PATCH /summary-data/video/:videoId",
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  { "key": "Content-Type", "value": "application/json" }
+                ],
+                "body": { "mode": "raw", "raw": "{}" },
+                "url": {
+                  "raw": "{{baseUrl}}/summary-data/video/:videoId",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["summary-data", "video", ":videoId"],
+                  "variable": [{ "key": "videoId", "value": "dQw4w9WgXcQ" }]
+                }
+              }
+            },
+            {
+              "name": "POST /summary-data/video/:videoId",
+              "request": {
+                "method": "POST",
+                "header": [
+                  { "key": "Content-Type", "value": "application/json" }
+                ],
+                "body": { "mode": "raw", "raw": "{}" },
+                "url": {
+                  "raw": "{{baseUrl}}/summary-data/video/:videoId",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["summary-data", "video", ":videoId"],
+                  "variable": [{ "key": "videoId", "value": "dQw4w9WgXcQ" }]
+                }
+              }
+            },
+            {
+              "name": "DELETE /summary-data/:id",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/summary-data/:id",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["summary-data", ":id"],
+                  "variable": [{ "key": "id", "value": "1" }]
+                }
+              }
+            },
+            {
+              "name": "DELETE /summary-data/video/:videoId",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/summary-data/video/:videoId",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["summary-data", "video", ":videoId"],
+                  "variable": [{ "key": "videoId", "value": "dQw4w9WgXcQ" }]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Category",
+          "item": [
+            {
+              "name": "GET /categories",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/categories",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["categories"]
+                }
+              }
+            },
+            {
+              "name": "GET /categories/level2",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/categories/level2?level1={{level1}}",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["categories", "level2"],
+                  "query": [{ "key": "level1", "value": "Technology" }]
+                }
+              }
+            },
+            {
+              "name": "GET /categories/level3",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/categories/level3?level2={{level2}}",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["categories", "level3"],
+                  "query": [{ "key": "level2", "value": "Software" }]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Prompt Management",
+          "item": [
+            {
+              "name": "GET /prompt-management",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/prompt-management?prompt_version={{prompt_version}}",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["prompt-management"],
+                  "query": [
+                    { "key": "prompt_version", "value": "v1", "disabled": true }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "PUT /prompt-management/upsert",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  { "key": "Content-Type", "value": "application/json" }
+                ],
+                "body": { "mode": "raw", "raw": "{}" },
+                "url": {
+                  "raw": "{{baseUrl}}/prompt-management/upsert",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["prompt-management", "upsert"]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Classification",
+      "item": [
+        {
+          "name": "Classification",
+          "item": [
+            {
+              "name": "POST /api/classification/classify",
+              "request": {
+                "method": "POST",
+                "header": [
+                  { "key": "Content-Type", "value": "application/json" }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"videoId\": \"dQw4w9WgXcQ\"\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/classification/classify",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "classification", "classify"]
+                }
+              }
+            },
+            {
+              "name": "POST /api/classification/batch",
+              "request": {
+                "method": "POST",
+                "header": [
+                  { "key": "Content-Type", "value": "application/json" }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"videoIds\": [\"dQw4w9WgXcQ\", \"ScMzIvxBSi4\"],\n  \"temperature\": 0.3\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/classification/batch",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "classification", "batch"]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Workflow",
+          "item": [
+            {
+              "name": "POST /api/classification/workflow/execute",
+              "request": {
+                "method": "POST",
+                "header": [
+                  { "key": "Content-Type", "value": "application/json" }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"videoId\": \"dQw4w9WgXcQ\",\n  \"forceReclassification\": false,\n  \"priority\": \"normal\"\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/classification/workflow/execute",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "classification", "workflow", "execute"]
+                }
+              }
+            },
+            {
+              "name": "GET /api/classification/workflow/progress/:requestId",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/classification/workflow/progress/:requestId",
+                  "host": ["{{baseUrl}}"],
+                  "path": [
+                    "api",
+                    "classification",
+                    "workflow",
+                    "progress",
+                    ":requestId"
+                  ],
+                  "variable": [{ "key": "requestId", "value": "req-123" }]
+                }
+              }
+            },
+            {
+              "name": "DELETE /api/classification/workflow/:requestId",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  { "key": "Content-Type", "value": "application/json" }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"reason\": \"cancel by user\"\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/classification/workflow/:requestId",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "classification", "workflow", ":requestId"],
+                  "variable": [{ "key": "requestId", "value": "req-123" }]
+                }
+              }
+            },
+            {
+              "name": "POST /api/classification/workflow/batch",
+              "request": {
+                "method": "POST",
+                "header": [
+                  { "key": "Content-Type", "value": "application/json" }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"videoIds\": [\"dQw4w9WgXcQ\"],\n  \"maxConcurrent\": 3\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/classification/workflow/batch",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "classification", "workflow", "batch"]
+                }
+              }
+            },
+            {
+              "name": "GET /api/classification/workflow/statistics",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/classification/workflow/statistics",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "classification", "workflow", "statistics"]
+                }
+              }
+            },
+            {
+              "name": "GET /api/classification/workflow/progress (all)",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/classification/workflow/progress",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "classification", "workflow", "progress"]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Script",
+          "item": [
+            {
+              "name": "GET /api/classification/script/:videoId",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/classification/script/:videoId",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "classification", "script", ":videoId"],
+                  "variable": [{ "key": "videoId", "value": "dQw4w9WgXcQ" }]
+                }
+              }
+            },
+            {
+              "name": "GET /api/classification/script/:videoId/exists",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/classification/script/:videoId/exists",
+                  "host": ["{{baseUrl}}"],
+                  "path": [
+                    "api",
+                    "classification",
+                    "script",
+                    ":videoId",
+                    "exists"
+                  ],
+                  "variable": [{ "key": "videoId", "value": "dQw4w9WgXcQ" }]
+                }
+              }
+            },
+            {
+              "name": "POST /api/classification/script/check",
+              "request": {
+                "method": "POST",
+                "header": [
+                  { "key": "Content-Type", "value": "application/json" }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"videoIds\": [\"dQw4w9WgXcQ\", \"ScMzIvxBSi4\"]\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/classification/script/check",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "classification", "script", "check"]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Categories",
+          "item": [
+            {
+              "name": "GET /api/classification/categories",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/classification/categories",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "classification", "categories"]
+                }
+              }
+            },
+            {
+              "name": "GET /api/classification/categories/:id",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/classification/categories/:id",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "classification", "categories", ":id"],
+                  "variable": [{ "key": "id", "value": "1" }]
+                }
+              }
+            },
+            {
+              "name": "POST /api/classification/categories",
+              "request": {
+                "method": "POST",
+                "header": [
+                  { "key": "Content-Type", "value": "application/json" }
+                ],
+                "body": { "mode": "raw", "raw": "{}" },
+                "url": {
+                  "raw": "{{baseUrl}}/api/classification/categories",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "classification", "categories"]
+                }
+              }
+            },
+            {
+              "name": "PUT /api/classification/categories/:id",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  { "key": "Content-Type", "value": "application/json" }
+                ],
+                "body": { "mode": "raw", "raw": "{}" },
+                "url": {
+                  "raw": "{{baseUrl}}/api/classification/categories/:id",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "classification", "categories", ":id"],
+                  "variable": [{ "key": "id", "value": "1" }]
+                }
+              }
+            },
+            {
+              "name": "DELETE /api/classification/categories/:id",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/classification/categories/:id",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "classification", "categories", ":id"],
+                  "variable": [{ "key": "id", "value": "1" }]
+                }
+              }
+            },
+            {
+              "name": "GET /api/classification/categories/level/:level",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/classification/categories/level/:level",
+                  "host": ["{{baseUrl}}"],
+                  "path": [
+                    "api",
+                    "classification",
+                    "categories",
+                    "level",
+                    ":level"
+                  ],
+                  "variable": [{ "key": "level", "value": "2" }]
+                }
+              }
+            },
+            {
+              "name": "GET /api/classification/categories/hierarchy",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/classification/categories/hierarchy",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "classification", "categories", "hierarchy"]
+                }
+              }
+            },
+            {
+              "name": "GET /api/classification/categories/search",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/classification/categories/search",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "classification", "categories", "search"]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Content Publisher",
+      "item": [
+        {
+          "name": "POST /content-publisher/publish-summary",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{}" },
+            "url": {
+              "raw": "{{baseUrl}}/content-publisher/publish-summary",
+              "host": ["{{baseUrl}}"],
+              "path": ["content-publisher", "publish-summary"]
+            }
+          }
+        },
+        {
+          "name": "POST /content-publisher/publish-to-ghost",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ghostUrl\": \"https://your-ghost-site\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/content-publisher/publish-to-ghost",
+              "host": ["{{baseUrl}}"],
+              "path": ["content-publisher", "publish-to-ghost"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Publisher",
+      "item": [
+        {
+          "name": "Ghost Publisher",
+          "item": [
+            {
+              "name": "GET /ghost-publisher/get-posts",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/ghost-publisher/get-posts?ghostApiKey={{ghostApiKey}}&ghostUrl={{ghostUrl}}",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["ghost-publisher", "get-posts"],
+                  "query": [
+                    { "key": "ghostApiKey", "value": "YOUR_API_KEY" },
+                    { "key": "ghostUrl", "value": "https://your-ghost-site" }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "POST /ghost-publisher/create-post",
+              "request": {
+                "method": "POST",
+                "header": [
+                  { "key": "Content-Type", "value": "application/json" }
+                ],
+                "body": { "mode": "raw", "raw": "{}" },
+                "url": {
+                  "raw": "{{baseUrl}}/ghost-publisher/create-post",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["ghost-publisher", "create-post"]
+                }
+              }
+            },
+            {
+              "name": "PUT /ghost-publisher/update-post/:postId",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  { "key": "Content-Type", "value": "application/json" }
+                ],
+                "body": { "mode": "raw", "raw": "{}" },
+                "url": {
+                  "raw": "{{baseUrl}}/ghost-publisher/update-post/:postId",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["ghost-publisher", "update-post", ":postId"],
+                  "variable": [{ "key": "postId", "value": "post_123" }]
+                }
+              }
+            },
+            {
+              "name": "DELETE /ghost-publisher/delete-post/:postId",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/ghost-publisher/delete-post/:postId?ghostApiKey={{ghostApiKey}}&ghostUrl={{ghostUrl}}",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["ghost-publisher", "delete-post", ":postId"],
+                  "query": [
+                    { "key": "ghostApiKey", "value": "YOUR_API_KEY" },
+                    { "key": "ghostUrl", "value": "https://your-ghost-site" }
+                  ],
+                  "variable": [{ "key": "postId", "value": "post_123" }]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Thread Publisher",
+          "item": [
+            {
+              "name": "POST /thread-publisher/create-thread",
+              "request": {
+                "method": "POST",
+                "header": [
+                  { "key": "Content-Type", "value": "application/json" }
+                ],
+                "body": { "mode": "raw", "raw": "{}" },
+                "url": {
+                  "raw": "{{baseUrl}}/thread-publisher/create-thread",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["thread-publisher", "create-thread"]
+                }
+              }
+            },
+            {
+              "name": "GET /thread-publisher/get-thread/:threadId",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/thread-publisher/get-thread/:threadId?accessToken={{accessToken}}",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["thread-publisher", "get-thread", ":threadId"],
+                  "query": [
+                    { "key": "accessToken", "value": "YOUR_ACCESS_TOKEN" }
+                  ],
+                  "variable": [{ "key": "threadId", "value": "thread_123" }]
+                }
+              }
+            },
+            {
+              "name": "DELETE /thread-publisher/delete-thread/:threadId",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/thread-publisher/delete-thread/:threadId?accessToken={{accessToken}}",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["thread-publisher", "delete-thread", ":threadId"],
+                  "query": [
+                    { "key": "accessToken", "value": "YOUR_ACCESS_TOKEN" }
+                  ],
+                  "variable": [{ "key": "threadId", "value": "thread_123" }]
+                }
+              }
+            },
+            {
+              "name": "GET /thread-publisher/get-user-threads",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/thread-publisher/get-user-threads?accessToken={{accessToken}}&limit={{limit}}",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["thread-publisher", "get-user-threads"],
+                  "query": [
+                    { "key": "accessToken", "value": "YOUR_ACCESS_TOKEN" },
+                    { "key": "limit", "value": "10", "disabled": true }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Qdrant",
+      "item": [
+        {
+          "name": "GET /api/qdrant/health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/qdrant/health",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "qdrant", "health"]
+            }
+          }
+        },
+        {
+          "name": "GET /api/qdrant/collections",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/qdrant/collections",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "qdrant", "collections"]
+            }
+          }
+        },
+        {
+          "name": "POST /api/qdrant/search",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"collection_name\": \"scripts\",\n  \"query_vector\": [0.12, -0.34, 0.56],\n  \"limit\": 10,\n  \"offset\": 0,\n  \"filters\": {\n    \"language\": \"ko\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/qdrant/search",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "qdrant", "search"]
+            }
+          }
+        },
+        {
+          "name": "DELETE /api/qdrant/vectors/:id",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/qdrant/vectors/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "qdrant", "vectors", ":id"],
+              "variable": [{ "key": "id", "value": "vec_123" }]
+            }
+          }
+        },
+        {
+          "name": "PUT /api/qdrant/vectors/:id",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"vector\": [0.1, 0.2, 0.3],\n  \"payload\": {\n    \"video_id\": \"dQw4w9WgXcQ\",\n    \"language\": \"ko\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/qdrant/vectors/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "qdrant", "vectors", ":id"],
+              "variable": [{ "key": "id", "value": "vec_123" }]
+            }
+          }
+        },
+        {
+          "name": "POST /api/qdrant/embed",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"text\": \"임베딩할 텍스트\",\n  \"model\": \"text-embedding-3-large\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/qdrant/embed",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "qdrant", "embed"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Ollama Queue",
+      "item": [
+        {
+          "name": "POST /ollama-queue/generate",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"model\": \"gpt-oss:20b\",\n  \"prompt\": \"hello world\",\n  \"stream\": false,\n  \"priority\": 0,\n  \"queue_name\": \"default\",\n  \"metadata\": {\n    \"user_id\": \"user123\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/ollama-queue/generate",
+              "host": ["{{baseUrl}}"],
+              "path": ["ollama-queue", "generate"]
+            }
+          }
+        },
+        {
+          "name": "GET /ollama-queue/status/:jobId",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/ollama-queue/status/:jobId",
+              "host": ["{{baseUrl}}"],
+              "path": ["ollama-queue", "status", ":jobId"],
+              "variable": [{ "key": "jobId", "value": "uuid-string" }]
+            }
+          }
+        },
+        {
+          "name": "GET /ollama-queue/queue/status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/ollama-queue/queue/status",
+              "host": ["{{baseUrl}}"],
+              "path": ["ollama-queue", "queue", "status"]
+            }
+          }
+        },
+        {
+          "name": "POST /ollama-queue/queue/clean",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{}" },
+            "url": {
+              "raw": "{{baseUrl}}/ollama-queue/queue/clean",
+              "host": ["{{baseUrl}}"],
+              "path": ["ollama-queue", "queue", "clean"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Result Management",
+      "item": [
+        {
+          "name": "GET /results/:jobId",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/results/:jobId",
+              "host": ["{{baseUrl}}"],
+              "path": ["results", ":jobId"],
+              "variable": [{ "key": "jobId", "value": "uuid-string" }]
+            }
+          }
+        },
+        {
+          "name": "GET /results",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/results?page={{page}}&limit={{limit}}&status={{status}}&model={{model}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["results"],
+              "query": [
+                { "key": "page", "value": "1", "disabled": true },
+                { "key": "limit", "value": "10", "disabled": true },
+                { "key": "status", "value": "completed", "disabled": true },
+                { "key": "model", "value": "gpt-oss:20b", "disabled": true }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Notion Publisher",
+      "item": [
+        {
+          "name": "GET /notion-publisher/get-database-list",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/notion-publisher/get-database-list?notionApiKey={{notionApiKey}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["notion-publisher", "get-database-list"],
+              "query": [
+                { "key": "notionApiKey", "value": "YOUR_NOTION_API_KEY" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "POST /notion-publisher/create-page",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"notionApiKey\": \"YOUR_NOTION_API_KEY\",\n  \"databaseId\": \"db_123\",\n  \"title\": \"테스트 포스트\",\n  \"content\": \"# Heading\\n내용...\",\n  \"icon\": \"🔥\",\n  \"coverImage\": \"https://...\",\n  \"properties\": {\n    \"Author\": \"John\"\n  },\n  \"tags\": [\"test\"]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/notion-publisher/create-page",
+              "host": ["{{baseUrl}}"],
+              "path": ["notion-publisher", "create-page"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

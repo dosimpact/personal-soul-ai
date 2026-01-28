@@ -1,0 +1,33 @@
+module.exports = {
+  displayName: "YouTube Collector V2",
+  moduleFileExtensions: ["js", "json", "ts"],
+  rootDir: ".",
+  testRegex: ".*\\.spec\\.ts$",
+  transform: {
+    "^.+\\.(t|j)s$": "ts-jest",
+  },
+  collectCoverageFrom: [
+    "src/youtube-collector-v2/**/*.(t|j)s",
+    "!src/youtube-collector-v2/**/*.dto.ts",
+    "!src/youtube-collector-v2/**/*.entity.ts",
+    "!src/youtube-collector-v2/**/*.interface.ts",
+    "!src/youtube-collector-v2/**/*.module.ts",
+  ],
+  coverageDirectory: "coverage/test/youtube-collector-v2",
+  testEnvironment: "node",
+  testMatch: ["<rootDir>/test/youtube-collector-v2/**/*.spec.ts"],
+  setupFilesAfterEnv: ["<rootDir>/test/youtube-collector-v2/setup.ts"],
+  moduleNameMapper: {
+    "^@/(.*)$": "<rootDir>/src/$1",
+    "^@test/(.*)$": "<rootDir>/test/$1",
+  },
+  testTimeout: 30000,
+  verbose: true,
+  forceExit: true,
+  clearMocks: true,
+  resetMocks: true,
+  restoreMocks: true,
+  collectCoverage: true,
+  coverageReporters: ["text", "lcov", "html"],
+  coverageProvider: "v8",
+};

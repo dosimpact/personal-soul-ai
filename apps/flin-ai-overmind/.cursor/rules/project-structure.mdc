@@ -1,0 +1,41 @@
+# YouTube Script Downloader Project Structure
+
+## Main Architecture
+This is a NestJS application with modular architecture. The main entry point is [main.ts](mdc:src/main.ts), which bootstraps the application with configuration from [config.module.ts](mdc:src/config/config.module.ts).
+
+## Core Modules
+- **App Module**: [app.module.ts](mdc:src/app.module.ts) - Main application module that imports all feature modules
+- **Database Module**: [database.module.ts](mdc:src/database/database.module.ts) - TypeORM configuration and entity management
+- **Config Module**: [config.module.ts](mdc:src/config/config.module.ts) - Environment configuration and validation
+
+## Feature Modules Structure
+Each feature module follows this pattern:
+- `module-name.module.ts` - Module definition
+- `controllers/` - API endpoints
+- `services/` - Business logic
+- `dto/` - Data transfer objects
+- `entities/` - TypeORM entities
+- `repositories/` - Data access layer
+- `interfaces/` - TypeScript interfaces
+
+## Key Modules
+- **YouTube Collector**: [youtube-collector.module.ts](mdc:src/youtube-collector/youtube-collector.module.ts) - YouTube data collection
+- **YouTube Summarizer**: [youtube-summarizer.module.ts](mdc:src/youtube-summarizer/youtube-summarizer.module.ts) - AI-powered summarization
+- **Publisher Modules**: [publisher/](mdc:src/publisher/) - Content publishing to various platforms
+- **AI Module**: [ai.module.ts](mdc:src/ai/ai.module.ts) - OpenAI integration
+
+## Database Pattern
+- Entities are defined in `entities/` directories
+- Repositories are in `repositories/` directories
+- All entities and repositories are exported from [database/index.ts](mdc:src/database/index.ts)
+- DDL scripts are in [sql/](mdc:sql/) directory
+
+## API Pattern
+- Controllers use `@Controller()` decorator with descriptive paths
+- DTOs use class-validator decorators for validation
+- Services handle business logic and external API calls
+- Repositories handle data persistence
+description:
+globs:
+alwaysApply: false
+---

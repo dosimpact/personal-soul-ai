@@ -1,0 +1,60 @@
+# Database Patterns and Conventions
+
+## Entity Structure
+Follow the pattern established in [summary-data-youtube-video-script.entity.ts](mdc:src/youtube-summarizer/entities/summary-data-youtube-video-script.entity.ts):
+
+```typescript
+@Entity("table_name")
+export class EntityName {
+  @PrimaryGeneratedColumn()
+  id: number;
+
+  @CreateDateColumn()
+  created_at: Date;
+
+  @UpdateDateColumn()
+  updated_at: Date;
+
+  @Column({ type: "varchar", length: 20 })
+  field_name: string;
+}
+```
+
+## Repository Patterns
+Follow the pattern in [summary-data.repository.ts](mdc:src/youtube-summarizer/repositories/summary-data.repository.ts):
+
+- Use `@Injectable()` decorator
+- Inject repository via `@InjectRepository()`
+- Implement CRUD operations with proper typing
+- Use query builders for complex queries
+- Handle array fields with GIN indexes
+
+## DDL Scripts
+- Store DDL scripts in [sql/](mdc:sql/) directory
+- Use descriptive filenames with version numbers
+- Include indexes for performance optimization
+- Add triggers for automatic timestamp updates
+- Use proper PostgreSQL data types
+
+## Database Module Registration
+- Register entities in [database.module.ts](mdc:src/database/database.module.ts)
+- Export entities and repositories from [database/index.ts](mdc:src/database/index.ts)
+- Add entities to TypeORM configuration in [app.module.ts](mdc:src/app.module.ts)
+
+## Common Patterns
+- Use `VARCHAR(20)` for video IDs
+- Use `TEXT` for long content fields
+- Use `JSON` for structured metadata
+- Use `TIMESTAMPTZ` for timestamps
+- Use `INT4` for integer fields
+- Use arrays with GIN indexes for efficient searching
+
+## Index Strategy
+- Primary key on `id`
+- GIN index on array fields (e.g., `videoIdList`)
+- B-tree index on frequently queried fields
+- Composite indexes for complex queries
+description:
+globs:
+alwaysApply: false
+---

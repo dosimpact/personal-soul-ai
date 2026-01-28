@@ -1,0 +1,147 @@
+{
+  "landing": {
+    "hero": {
+      "badge": "Pre-order",
+      "title": "Stop wasting time on YouTube. We extract only valuable content",
+      "description": "The average person wastes 2 hours daily watching YouTube. Let us extract the information you need without watching the videos.",
+      "primaryCTA": "Pre-order Now",
+      "secondaryCTA": "View Demo",
+      "features": {
+        "summary": "3-line Summary",
+        "schema": "Schema Summary",
+        "full": "Full Summary"
+      }
+    },
+    "logos": {
+      "title": "Trusted by users worldwide"
+    },
+    "features": {
+      "timeSaving": {
+        "title": "Save Time",
+        "description": "Save an average of 2 hours of YouTube watching time per day."
+      },
+      "coreInfo": {
+        "title": "Extract Core Information",
+        "description": "Get key information quickly without watching the videos."
+      },
+      "customSummary": {
+        "title": "Customized Summary",
+        "description": "AI summarizes content based on your interests."
+      },
+      "security": {
+        "title": "Secure Service",
+        "description": "All content is provided safely in compliance with copyright laws."
+      },
+      "formats": {
+        "title": "Multiple Formats",
+        "description": "Content is provided in various formats including text, audio, and images."
+      },
+      "support": {
+        "title": "24/7 Support",
+        "description": "Get help whenever you need it."
+      }
+    },
+    "steps": {
+      "account": {
+        "step": "01",
+        "title": "Create Account",
+        "description": "Sign up easily with just your email. No credit card required."
+      },
+      "preferences": {
+        "step": "02",
+        "title": "Set Preferences",
+        "description": "Select topics and channels you're interested in for customized content."
+      },
+      "start": {
+        "step": "03",
+        "title": "Start Saving Time",
+        "description": "Now you can get key information quickly without watching YouTube videos."
+      }
+    },
+    "testimonials": {
+      "student": {
+        "quote": "I reduced my YouTube watching time from 2 hours to 30 minutes per day. This service is truly revolutionary.",
+        "author": "Kim Ji-young",
+        "role": "Student"
+      },
+      "worker": {
+        "quote": "Being able to quickly grasp the key points of work-related videos has greatly improved my work efficiency.",
+        "author": "Lee Min-soo",
+        "role": "Office Worker"
+      },
+      "parent": {
+        "quote": "Summarizing my child's learning videos has significantly improved their learning effectiveness.",
+        "author": "Park Seo-yeon",
+        "role": "Parent"
+      }
+    },
+    "pricing": {
+      "basic": {
+        "name": "Basic",
+        "monthlyPrice": "$9.90",
+        "annualPrice": "$7.90",
+        "description": "Perfect for individual users",
+        "features": [
+          "10 video summaries per day",
+          "Basic summary features",
+          "Email support"
+        ],
+        "cta": "Start Free Trial"
+      },
+      "pro": {
+        "name": "Pro",
+        "monthlyPrice": "$19.90",
+        "annualPrice": "$15.90",
+        "description": "For users who need more features",
+        "features": [
+          "Unlimited video summaries",
+          "Advanced summary features",
+          "Priority support",
+          "API access"
+        ],
+        "cta": "Start Free Trial"
+      },
+      "team": {
+        "name": "Team",
+        "monthlyPrice": "$49.90",
+        "annualPrice": "$39.90",
+        "description": "For teams working together",
+        "features": [
+          "Unlimited video summaries",
+          "All premium features",
+          "24/7 dedicated support",
+          "Team management",
+          "API access",
+          "Custom integration"
+        ],
+        "cta": "Contact Sales"
+      }
+    },
+    "faq": {
+      "trial": {
+        "question": "How does the 14-day free trial work?",
+        "answer": "During the 14-day free trial, you can use all features without restrictions. No credit card is required, and you can cancel anytime."
+      },
+      "planChange": {
+        "question": "Can I change my plan later?",
+        "answer": "Yes, you can upgrade or downgrade your plan at any time. When upgrading, the new price will be prorated for the remaining period. When downgrading, the new price will take effect from the next billing cycle."
+      },
+      "limit": {
+        "question": "How many videos can I summarize per day?",
+        "answer": "The Basic plan allows 10 videos per day, while Pro and Team plans offer unlimited summaries."
+      },
+      "discount": {
+        "question": "Do you offer discounts for students or educational institutions?",
+        "answer": "Yes, we offer special pricing for students and educational institutions. Please contact our customer service for more information."
+      },
+      "security": {
+        "question": "How is content protected?",
+        "answer": "All content is processed in compliance with copyright laws, and only summarized content is provided. Original video links are included for reference."
+      },
+      "support": {
+        "question": "What kind of support do you offer?",
+        "answer": "Basic plan includes email support, Pro plan includes priority email support, and Team plan includes 24/7 dedicated support. All users have access to detailed guides and FAQ."
+      }
+    }
+  }
+} 

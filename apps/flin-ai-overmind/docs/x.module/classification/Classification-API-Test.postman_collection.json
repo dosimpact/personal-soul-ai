@@ -1,0 +1,486 @@
+{
+  "info": {
+    "name": "YouTube Script Classification API",
+    "description": "YouTube 스크립트 분류 API 테스트 컬렉션\n\n이 컬렉션은 다음 기능들을 테스트합니다:\n- 스크립트 분류 (단일/배치)\n- 워크플로우 관리\n- 스크립트 조회\n- 카테고리 관리",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_postman_id": "classification-api-collection"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    },
+    {
+      "key": "videoId",
+      "value": "dQw4w9WgXcQ",
+      "type": "string"
+    },
+    {
+      "key": "requestId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "categoryId",
+      "value": "1",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "📊 분류 관련 API",
+      "item": [
+        {
+          "name": "POST /api/classification/classify - 스크립트 분류",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"videoId\": \"{{videoId}}\",\n  \"forceReclassify\": false,\n  \"chunkSize\": 5000,\n  \"overlapSize\": 500,\n  \"temperature\": 0.7\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/classification/classify",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "classification", "classify"]
+            },
+            "description": "YouTube 스크립트를 분류합니다.\n\n**파라미터:**\n- `videoId`: YouTube 비디오 ID (11자리)\n- `forceReclassify`: 기존 결과 재분류 여부 (기본값: false)\n- `chunkSize`: 청크 크기 (기본값: 5000)\n- `overlapSize`: 청크 겹침 크기 (기본값: 500)\n- `temperature`: AI 모델 온도 (기본값: 0.7)"
+          },
+          "response": []
+        },
+        {
+          "name": "POST /api/classification/batch - 배치 분류",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"videoIds\": [\n    \"dQw4w9WgXcQ\",\n    \"9bZkp7q19f0\",\n    \"kJQP7kiw5Fk\"\n  ],\n  \"forceReclassify\": false,\n  \"chunkSize\": 5000,\n  \"overlapSize\": 500,\n  \"temperature\": 0.7\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/classification/batch",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "classification", "batch"]
+            },
+            "description": "여러 YouTube 스크립트를 배치로 분류합니다.\n\n**파라미터:**\n- `videoIds`: YouTube 비디오 ID 배열\n- `forceReclassify`: 기존 결과 재분류 여부\n- `chunkSize`: 청크 크기\n- `overlapSize`: 청크 겹침 크기\n- `temperature`: AI 모델 온도"
+          },
+          "response": []
+        }
+      ],
+      "description": "스크립트 분류 관련 API 엔드포인트들"
+    },
+    {
+      "name": "🔄 워크플로우 관련 API",
+      "item": [
+        {
+          "name": "POST /api/classification/workflow/execute - 워크플로우 실행",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"videoId\": \"{{videoId}}\",\n  \"forceReclassification\": false,\n  \"priority\": \"normal\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/classification/workflow/execute",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "classification", "workflow", "execute"]
+            },
+            "description": "분류 워크플로우를 실행합니다.\n\n**파라미터:**\n- `videoId`: YouTube 비디오 ID\n- `forceReclassification`: 강제 재분류 여부\n- `priority`: 우선순위 (low/normal/high)"
+          },
+          "response": []
+        },
+        {
+          "name": "GET /api/classification/workflow/progress/:requestId - 워크플로우 진행상황",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/classification/workflow/progress/{{requestId}}",
+              "host": ["{{baseUrl}}"],
+              "path": [
+                "api",
+                "classification",
+                "workflow",
+                "progress",
+                "{{requestId}}"
+              ]
+            },
+            "description": "워크플로우 진행상황을 조회합니다.\n\n**파라미터:**\n- `requestId`: 워크플로우 요청 ID"
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE /api/classification/workflow/:requestId - 워크플로우 취소",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reason\": \"사용자 요청으로 취소\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/classification/workflow/{{requestId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "classification", "workflow", "{{requestId}}"]
+            },
+            "description": "워크플로우를 취소합니다.\n\n**파라미터:**\n- `requestId`: 워크플로우 요청 ID\n- `reason`: 취소 사유 (선택사항)"
+          },
+          "response": []
+        },
+        {
+          "name": "POST /api/classification/workflow/batch - 배치 워크플로우 실행",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"videoIds\": [\n    \"dQw4w9WgXcQ\",\n    \"9bZkp7q19f0\",\n    \"kJQP7kiw5Fk\"\n  ],\n  \"forceReclassification\": false,\n  \"priority\": \"normal\",\n  \"maxConcurrent\": 3\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/classification/workflow/batch",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "classification", "workflow", "batch"]
+            },
+            "description": "배치 워크플로우를 실행합니다.\n\n**파라미터:**\n- `videoIds`: YouTube 비디오 ID 배열\n- `forceReclassification`: 강제 재분류 여부\n- `priority`: 우선순위\n- `maxConcurrent`: 최대 동시 실행 수"
+          },
+          "response": []
+        },
+        {
+          "name": "GET /api/classification/workflow/statistics - 워크플로우 통계",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/classification/workflow/statistics",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "classification", "workflow", "statistics"]
+            },
+            "description": "워크플로우 통계를 조회합니다."
+          },
+          "response": []
+        },
+        {
+          "name": "GET /api/classification/workflow/progress - 모든 워크플로우 진행상황",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/classification/workflow/progress",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "classification", "workflow", "progress"]
+            },
+            "description": "모든 워크플로우의 진행상황을 조회합니다."
+          },
+          "response": []
+        }
+      ],
+      "description": "워크플로우 관리 관련 API 엔드포인트들"
+    },
+    {
+      "name": "📄 스크립트 조회 API",
+      "item": [
+        {
+          "name": "GET /api/classification/script/:videoId - 스크립트 조회",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/classification/script/{{videoId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "classification", "script", "{{videoId}}"]
+            },
+            "description": "특정 YouTube 비디오의 스크립트를 조회합니다.\n\n**파라미터:**\n- `videoId`: YouTube 비디오 ID"
+          },
+          "response": []
+        },
+        {
+          "name": "GET /api/classification/script/:videoId/exists - 스크립트 존재 여부 확인",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/classification/script/{{videoId}}/exists",
+              "host": ["{{baseUrl}}"],
+              "path": [
+                "api",
+                "classification",
+                "script",
+                "{{videoId}}",
+                "exists"
+              ]
+            },
+            "description": "특정 YouTube 비디오의 스크립트 존재 여부를 확인합니다.\n\n**파라미터:**\n- `videoId`: YouTube 비디오 ID"
+          },
+          "response": []
+        },
+        {
+          "name": "POST /api/classification/script/check - 배치 스크립트 조회",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"videoIds\": [\n    \"dQw4w9WgXcQ\",\n    \"9bZkp7q19f0\",\n    \"kJQP7kiw5Fk\"\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/classification/script/check",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "classification", "script", "check"]
+            },
+            "description": "여러 YouTube 비디오의 스크립트 존재 여부를 배치로 확인합니다.\n\n**파라미터:**\n- `videoIds`: YouTube 비디오 ID 배열"
+          },
+          "response": []
+        }
+      ],
+      "description": "스크립트 조회 관련 API 엔드포인트들"
+    },
+    {
+      "name": "🏷️ 카테고리 관리 API",
+      "item": [
+        {
+          "name": "GET /api/classification/categories - 전체 카테고리 조회",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/classification/categories",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "classification", "categories"]
+            },
+            "description": "전체 카테고리 목록을 조회합니다."
+          },
+          "response": []
+        },
+        {
+          "name": "GET /api/classification/categories/:id - 특정 카테고리 조회",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/classification/categories/{{categoryId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "classification", "categories", "{{categoryId}}"]
+            },
+            "description": "특정 카테고리의 상세 정보를 조회합니다.\n\n**파라미터:**\n- `id`: 카테고리 ID"
+          },
+          "response": []
+        },
+        {
+          "name": "POST /api/classification/categories - 카테고리 생성",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"level_1\": \"기술\",\n  \"level_2\": \"프로그래밍\",\n  \"level_3\": \"JavaScript\",\n  \"description\": \"JavaScript 관련 콘텐츠\",\n  \"keywords\": [\"js\", \"javascript\", \"프론트엔드\"],\n  \"is_active\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/classification/categories",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "classification", "categories"]
+            },
+            "description": "새로운 카테고리를 생성합니다.\n\n**파라미터:**\n- `level_1`: 1단계 카테고리\n- `level_2`: 2단계 카테고리\n- `level_3`: 3단계 카테고리\n- `description`: 설명 (선택사항)\n- `keywords`: 키워드 배열 (선택사항)\n- `is_active`: 활성화 여부"
+          },
+          "response": []
+        },
+        {
+          "name": "PUT /api/classification/categories/:id - 카테고리 수정",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"level_1\": \"기술\",\n  \"level_2\": \"프로그래밍\",\n  \"level_3\": \"TypeScript\",\n  \"description\": \"TypeScript 관련 콘텐츠\",\n  \"keywords\": [\"ts\", \"typescript\", \"타입스크립트\"],\n  \"is_active\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/classification/categories/{{categoryId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "classification", "categories", "{{categoryId}}"]
+            },
+            "description": "기존 카테고리를 수정합니다.\n\n**파라미터:**\n- `id`: 카테고리 ID\n- `level_1`: 1단계 카테고리\n- `level_2`: 2단계 카테고리\n- `level_3`: 3단계 카테고리\n- `description`: 설명\n- `keywords`: 키워드 배열\n- `is_active`: 활성화 여부"
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE /api/classification/categories/:id - 카테고리 삭제",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/classification/categories/{{categoryId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "classification", "categories", "{{categoryId}}"]
+            },
+            "description": "카테고리를 삭제합니다.\n\n**파라미터:**\n- `id`: 카테고리 ID"
+          },
+          "response": []
+        },
+        {
+          "name": "GET /api/classification/categories/level/:level - 레벨별 카테고리 조회",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/classification/categories/level/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "classification", "categories", "level", "1"]
+            },
+            "description": "특정 레벨의 카테고리들을 조회합니다.\n\n**파라미터:**\n- `level`: 카테고리 레벨 (1, 2, 3)"
+          },
+          "response": []
+        },
+        {
+          "name": "GET /api/classification/categories/hierarchy - 카테고리 계층 구조 조회",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/classification/categories/hierarchy",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "classification", "categories", "hierarchy"]
+            },
+            "description": "카테고리의 계층 구조를 조회합니다."
+          },
+          "response": []
+        },
+        {
+          "name": "GET /api/classification/categories/search - 카테고리 검색",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/classification/categories/search?level1=기술&keyword=프로그래밍&page=1&limit=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "classification", "categories", "search"],
+              "query": [
+                {
+                  "key": "level1",
+                  "value": "기술"
+                },
+                {
+                  "key": "keyword",
+                  "value": "프로그래밍"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            },
+            "description": "카테고리를 검색합니다.\n\n**쿼리 파라미터:**\n- `level1`: 1단계 카테고리 필터\n- `level2`: 2단계 카테고리 필터\n- `level3`: 3단계 카테고리 필터\n- `keyword`: 키워드 검색\n- `is_active`: 활성화 여부 필터\n- `page`: 페이지 번호\n- `limit`: 페이지당 항목 수"
+          },
+          "response": []
+        }
+      ],
+      "description": "카테고리 관리 관련 API 엔드포인트들"
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// 워크플로우 실행 후 requestId를 변수에 저장",
+          "if (pm.request.name.includes('워크플로우 실행')) {",
+          "    pm.test('워크플로우 실행 성공', function () {",
+          "        pm.response.to.have.status(202);",
+          "        const response = pm.response.json();",
+          "        if (response.success && response.data.requestId) {",
+          "            pm.collectionVariables.set('requestId', response.data.requestId);",
+          "        }",
+          "    });",
+          "}"
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// 공통 테스트 스크립트",
+          "pm.test('응답 시간이 10초 이내', function () {",
+          "    pm.expect(pm.response.responseTime).to.be.below(10000);",
+          "});",
+          "",
+          "pm.test('Content-Type이 application/json', function () {",
+          "    pm.response.to.have.header('Content-Type');",
+          "    pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');",
+          "});",
+          "",
+          "// 성공 응답 테스트",
+          "if (pm.response.code === 200 || pm.response.code === 201 || pm.response.code === 202) {",
+          "    pm.test('성공 응답 구조 확인', function () {",
+          "        const response = pm.response.json();",
+          "        pm.expect(response).to.have.property('success');",
+          "        if (response.success) {",
+          "            pm.expect(response).to.have.property('data');",
+          "            pm.expect(response).to.have.property('message');",
+          "        }",
+          "    });",
+          "}",
+          "",
+          "// 에러 응답 테스트",
+          "if (pm.response.code >= 400) {",
+          "    pm.test('에러 응답 구조 확인', function () {",
+          "        const response = pm.response.json();",
+          "        pm.expect(response).to.have.property('success');",
+          "        if (!response.success) {",
+          "            pm.expect(response).to.have.property('error');",
+          "            pm.expect(response.error).to.have.property('code');",
+          "            pm.expect(response.error).to.have.property('message');",
+          "        }",
+          "    });",
+          "}"
+        ]
+      }
+    }
+  ]
+}

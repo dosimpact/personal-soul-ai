@@ -1,0 +1,118 @@
+{
+  "info": {
+    "name": "Content Recommendation API",
+    "description": "YouTube 스크립트 기반 콘텐츠 추천 시스템을 위한 API 컬렉션",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Get YouTube Summary",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/content-reco/youtube-summary/{{video_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["api", "content-reco", "youtube-summary", "{{video_id}}"]
+        },
+        "description": "YouTube 비디오 ID를 통한 요약 정보 조회 (updatedBy 최신순)"
+      },
+      "response": []
+    },
+    {
+      "name": "Process Video",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"video_id\": \"{{video_id}}\",\n  \"chunk_size\": 500,\n  \"overlap\": 50\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/content-reco/process-video",
+          "host": ["{{base_url}}"],
+          "path": ["api", "content-reco", "process-video"]
+        },
+        "description": "비디오 임베딩 처리: 청킹, 임베딩 생성, Qdrant 저장"
+      },
+      "response": []
+    },
+    {
+      "name": "Recommend Content by Video ID",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"content_id\": \"{{video_id}}\",\n  \"limit\": 10,\n  \"similarity_threshold\": 0.7,\n  \"filters\": {\n    \"category\": \"technology\",\n    \"date_range\": \"2024-01-01:2024-12-31\"\n  }\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/content-reco/recommend",
+          "host": ["{{base_url}}"],
+          "path": ["api", "content-reco", "recommend"]
+        },
+        "description": "기존 콘텐츠 ID를 기반으로 유사한 콘텐츠 추천"
+      },
+      "response": []
+    },
+    {
+      "name": "Recommend Content by Text",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"text\": \"인공지능과 머신러닝에 대한 내용을 찾고 있습니다.\",\n  \"limit\": 10,\n  \"similarity_threshold\": 0.7\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/content-reco/recommend",
+          "host": ["{{base_url}}"],
+          "path": ["api", "content-reco", "recommend"]
+        },
+        "description": "텍스트 입력을 기반으로 유사한 콘텐츠 추천"
+      },
+      "response": []
+    },
+    {
+      "name": "Get Chunk Status",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/content-reco/chunks/{{video_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["api", "content-reco", "chunks", "{{video_id}}"]
+        },
+        "description": "특정 비디오의 청킹 상태 및 임베딩 처리 상태 조회"
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:4000",
+      "type": "string"
+    },
+    {
+      "key": "video_id",
+      "value": "dQw4w9WgXcQ",
+      "type": "string"
+    }
+  ]
+}

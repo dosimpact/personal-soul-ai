@@ -1,0 +1,67 @@
+# Service Patterns and Business Logic
+
+## Service Structure
+Follow the pattern in [summary-generate.service.ts](mdc:src/youtube-summarizer/services/summary-generate.service.ts):
+
+```typescript
+@Injectable()
+export class ServiceName {
+  constructor(
+    private readonly repository: Repository,
+    private readonly externalService: ExternalService,
+  ) {}
+
+  async mainMethod(dto: DtoType): Promise<ReturnType> {
+    try {
+      // Business logic here
+      return result;
+    } catch (error) {
+      // Error handling
+      throw new HttpException(message, status);
+    }
+  }
+}
+```
+
+## AI Service Integration
+Follow the pattern in [openai.service.ts](mdc:src/ai/services/openai.service.ts):
+
+- Use structured prompts from [prompts.ts](mdc:src/youtube-summarizer/constants/prompts.ts)
+- Implement proper error handling for API calls
+- Use Zod schemas for response validation
+- Handle rate limiting and retries
+
+## Publisher Service Patterns
+Follow the pattern in [ghost-publisher.service.ts](mdc:src/publisher/ghost-publisher/ghost-publisher.service.ts):
+
+- Accept authentication as parameters (not environment variables)
+- Implement CRUD operations for external APIs
+- Use proper HTTP status codes
+- Handle API rate limits and errors
+
+## Summary Generation Pattern
+Follow the established pattern in [summary-collection.service.ts](mdc:src/youtube-summarizer/services/summary-collection.service.ts):
+
+1. **Action Ordering**: `clone > summary3line > summaryGeneral > summaryArticle > summaryQnA`
+2. **Data Validation**: Check if raw data exists before processing
+3. **Script Combination**: Merge multiple video scripts with separators
+4. **Progressive Updates**: Update database after each action
+5. **Error Handling**: Provide descriptive Korean error messages
+
+## Common Service Methods
+- `generateSummary()` - AI-powered content generation
+- `findByVideoId()` - Data retrieval by video ID
+- `create()` - Entity creation
+- `updateByVideoId()` - Conditional updates
+- `delete()` - Entity deletion
+
+## Error Handling Strategy
+- Use `BadRequestException` for validation errors
+- Use `NotFoundException` for missing resources
+- Include Korean error messages for user-friendly responses
+- Log errors for debugging purposes
+- Return appropriate HTTP status codes
+description:
+globs:
+alwaysApply: false
+---

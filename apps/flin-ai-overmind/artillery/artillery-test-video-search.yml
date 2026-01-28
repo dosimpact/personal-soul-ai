@@ -1,0 +1,166 @@
+# =============================================================================
+# Artillery 비디오 검색 API 부하 테스트 설정
+# =============================================================================
+# 
+# 목적: POST /api/v2/summary-data/video/search API의 처리량 및 성능 측정
+# 
+# 실행 방법 (artillery 디렉토리에서):
+#   export STAGE_URL="https://api-stage.flin-ai.com"
+#   export FLIN_AUTH_TOKEN="fa8c7aba6be049777def41e5717c124114f48b932311d2b487bc39ecfd5a2d80"
+#   pnpm exec artillery run artillery-test-video-search.yml
+# 
+# 또는 프로젝트 루트에서:
+#   pnpm exec artillery run artillery/artillery-test-video-search.yml
+# 
+# 리포트 생성:
+#   pnpm exec artillery run artillery-test-video-search.yml --output report.json
+#   pnpm exec artillery report report.json
+# 
+# =============================================================================
+
+config:
+  target: "{{ $processEnvironment.STAGE_URL }}"
+  
+  # ===========================================================================
+  # Phase 1: 워밍업 단계
+  # ===========================================================================
+  # 목적: 서버를 준비 상태로 만들고 초기 연결을 설정
+  phases:
+    - duration: 10
+      arrivalRate: 1  # 초당 1개 요청
+      name: "Warm up"
+  
+    # =========================================================================
+    # Phase 2: 10명의 사용자가 동시 접속
+    # =========================================================================
+    # 목적: 10명의 사용자가 동시에 요청을 보내는 상황 시뮬레이션
+    # 실행: 10명의 가상 사용자가 동시에 요청
+    # 예상 시간: 60초
+    # 예상 요청 수: 약 600개 (10명 × 60초)
+    - duration: 60
+      arrivalRate: 10  # 초당 10개 요청 (10명의 사용자)
+      name: "10 Concurrent Users"
+  
+    # =========================================================================
+    # Phase 3: 스트레스 테스트 - 부하 증가
+    # =========================================================================
+    # 목적: 서버의 한계점을 찾기 위한 부하 증가
+    # 실행: 점진적으로 부하를 증가시켜 서버의 처리 한계 확인
+    # 예상 시간: 120초
+    # 예상 요청 수: 약 1,500개 (10개/초 시작 → 20개/초 종료, 평균 15개/초)
+    - duration: 120
+      arrivalRate: 10   # 초당 10개 요청으로 시작
+      rampTo: 20        # 초당 20개 요청까지 증가
+      name: "Stress Test - Ramp Up"
+  
+    # =========================================================================
+    # Phase 4: 스트레스 테스트 - 최대 부하 유지
+    # =========================================================================
+    # 목적: 최대 부하 상태에서 서버의 안정성 확인
+    # 실행: 최대 부하를 일정 시간 유지하여 서버의 지속적 처리 능력 확인
+    # 예상 시간: 60초
+    # 예상 요청 수: 약 1,200개 (초당 20개)
+    - duration: 60
+      arrivalRate: 20  # 초당 20개 요청 유지
+      name: "Stress Test - Sustained Load"
+  
+    # =========================================================================
+    # Phase 5: 부하 감소 및 회복
+    # =========================================================================
+    # 목적: 부하 감소 후 서버의 회복 능력 확인
+    # 실행: 부하를 점진적으로 감소시켜 서버가 정상 상태로 회복하는지 확인
+    # 예상 시간: 30초
+    # 예상 요청 수: 약 375개 (20개/초 시작 → 5개/초 종료, 평균 12.5개/초)
+    - duration: 30
+      arrivalRate: 20  # 초당 20개 요청으로 시작
+      rampTo: 5        # 초당 5개 요청까지 감소
+      name: "Recovery"
+
+  defaults:
+    headers:
+      X-Flin-Auth: "{{ $processEnvironment.FLIN_AUTH_TOKEN }}"
+      Content-Type: "application/json"
+  
+  processor: "./artillery-processor.js"
+  plugins:
+    expect: {}
+  
+  # 리포트 설정
+  # 리포트 생성 방법:
+  #   1. JSON 리포트: pnpm exec artillery run artillery-test-video-search.yml --output report.json
+  #   2. HTML 리포트: pnpm exec artillery report report.json --output report.html
+  #   3. 콘솔 출력: 기본적으로 테스트 실행 시 자동 출력
+  output:
+    - stdout:
+        pretty: true
+    # JSON 리포트 파일 생성 (선택사항 - 실행 시 --output 옵션으로 지정 가능)
+    # - file:
+    #     path: "./reports/video-search-stress-test.json"
+
+  # 성능 기준 (선택사항 - 주석 해제하면 기준 미달 시 테스트 실패)
+  # ensure:
+  #   maxErrorRate: 1      # 최대 에러율 1%
+  #   p95: 2000           # 95% 요청이 2초 이내 응답
+  #   p99: 5000           # 99% 요청이 5초 이내 응답
+
+# =============================================================================
+# 시나리오 정의
+# =============================================================================
+scenarios:
+  # ===========================================================================
+  # 시나리오: 비디오 검색 API 호출
+  # ===========================================================================
+  # 목적: 여러 비디오 ID와 프롬프트 타입으로 요약 데이터 검색
+  # 
+  # 실행 방법:
+  #   - 전체 테스트 실행 시 자동으로 포함됨 (weight: 100)
+  # 
+  # 예상 처리량:
+  #   - 이론적: 초당 10-50건 (DB 조회 및 처리 시간 고려)
+  #   - 실제: 초당 5-20건 (동시 요청 폭주 시)
+  # 
+  # 측정 지표:
+  #   - 응답 시간 (평균, p95, p99)
+  #   - 성공률
+  #   - 에러율
+  #   - 초당 처리량 (RPS)
+  #   - 동시 사용자 처리 능력
+  # ===========================================================================
+  - name: "Video Search API - Multiple Video IDs"
+    weight: 100  # 전체 요청의 100%를 차지
+    flow:
+      - post:
+          url: "/api/v2/summary-data/video/search"
+          json:
+            videoIds:
+              - "XdiNP6ziunA"
+              - "mc_cp6Oovd0"
+              - "p-MDqOLp3IE"
+              - "-PMuaG4YHis"
+              - "aNf_vqWZCJc"
+              - "-90CI0GpKzw"
+              - "46HxP7kO9oY"
+              - "qNH9rbBB7G8"
+              - "eEtZENgCux4"
+              - "Bl-vPf_IAoA"
+              - "lwrPjDQkVCQ"
+              - "6Pfvhy9sevw"
+              - "7JK93SlVqgo"
+              - "Xuk9StkReQY"
+              - "p9JnjZErv2s"
+            promptTypes:
+              - "summaryOneline"
+          capture:
+            - json: "$.success"
+              as: "requestSuccess"
+            - json: "$.data.length"
+              as: "resultCount"
+          expect:
+            - statusCode: 200
+            - contentType: json
+            - hasProperty: success
+            - hasProperty: data
+            - equals:
+              - "{{ requestSuccess }}"
+              - true
+

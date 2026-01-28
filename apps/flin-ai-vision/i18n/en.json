@@ -1,0 +1,54 @@
+{
+  "common": {
+    "loading": "Loading...",
+    "error": "Error",
+    "success": "Success",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "save": "Save",
+    "delete": "Delete",
+    "edit": "Edit",
+    "back": "Back",
+    "next": "Next",
+    "previous": "Previous",
+    "home": "Home",
+    "settings": "Settings"
+  },
+  "navigation": {
+    "home": "Home",
+    "chat": "Chat",
+    "dashboard": "Dashboard",
+    "landing": "Landing",
+    "agent": "Agent"
+  },
+  "auth": {
+    "login": "Login",
+    "logout": "Logout",
+    "signup": "Sign Up",
+    "email": "Email",
+    "password": "Password",
+    "forgotPassword": "Forgot Password?",
+    "rememberMe": "Remember Me"
+  },
+  "chat": {
+    "title": "AI Character Chat",
+    "placeholder": "Type your message...",
+    "send": "Send",
+    "newChat": "New Chat",
+    "chatHistory": "Chat History"
+  },
+  "landing": {
+    "heroTitle": "Elevate Your Workflow with SaaSify",
+    "heroDescription": "The all-in-one platform that helps teams collaborate, automate, and deliver exceptional results. Streamline your processes and focus on what matters most.",
+    "primaryCTA": "Start Free Trial",
+    "secondaryCTA": "Book a Demo",
+    "features": {
+      "smartAutomation": "Smart Automation",
+      "advancedAnalytics": "Advanced Analytics",
+      "teamCollaboration": "Team Collaboration",
+      "enterpriseSecurity": "Enterprise Security",
+      "seamlessIntegration": "Seamless Integration",
+      "support247": "24/7 Support"
+    }
+  }
+} 

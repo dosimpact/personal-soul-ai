@@ -1,0 +1,1037 @@
+{
+  "info": {
+    "name": "YouTube Summarizer API",
+    "description": "YouTube 스크립트 요약 시스템의 API 컬렉션",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "version": "1.0.0"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Raw YouTube Video",
+      "item": [
+        {
+          "name": "1.1 모든 비디오 조회",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/raw-youtube-video",
+              "host": ["{{baseUrl}}"],
+              "path": ["raw-youtube-video"]
+            },
+            "description": "모든 YouTube 비디오 정보를 조회합니다."
+          },
+          "response": [
+            {
+              "name": "성공 응답",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/raw-youtube-video",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["raw-youtube-video"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n  {\n    \"id\": 1,\n    \"video_id\": \"dQw4w9WgXcQ\",\n    \"title\": \"비디오 제목\",\n    \"url\": \"https://www.youtube.com/watch?v=dQw4w9WgXcQ\",\n    \"description\": \"비디오 설명\",\n    \"upload_date\": \"2024-01-01\",\n    \"duration\": 3600,\n    \"view_count\": 1000000,\n    \"channel_url\": \"https://www.youtube.com/channel/UC_x5XG1OV2P6uZZ5FSM9Ttw\",\n    \"script_collected\": true,\n    \"script_collection_success\": true,\n    \"version\": 1,\n    \"created_at\": \"2024-01-01T00:00:00Z\",\n    \"updated_at\": \"2024-01-01T00:00:00Z\"\n  }\n]"
+            }
+          ]
+        },
+        {
+          "name": "1.2 스크립트 미수집 비디오 조회",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/raw-youtube-video/not-collected",
+              "host": ["{{baseUrl}}"],
+              "path": ["raw-youtube-video", "not-collected"]
+            },
+            "description": "스크립트가 수집되지 않은 비디오들을 조회합니다."
+          }
+        },
+        {
+          "name": "1.3 스크립트 수집 완료 비디오 조회",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/raw-youtube-video/collected",
+              "host": ["{{baseUrl}}"],
+              "path": ["raw-youtube-video", "collected"]
+            },
+            "description": "스크립트가 수집된 비디오들을 조회합니다."
+          }
+        },
+        {
+          "name": "1.4 ID로 비디오 조회",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/raw-youtube-video/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["raw-youtube-video", "1"]
+            },
+            "description": "ID로 특정 비디오를 조회합니다."
+          }
+        },
+        {
+          "name": "1.5 Video ID로 비디오 조회",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/raw-youtube-video/video/dQw4w9WgXcQ",
+              "host": ["{{baseUrl}}"],
+              "path": ["raw-youtube-video", "video", "dQw4w9WgXcQ"]
+            },
+            "description": "YouTube Video ID로 비디오를 조회합니다."
+          }
+        },
+        {
+          "name": "1.6 채널 URL로 비디오 조회",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/raw-youtube-video/channel/https%3A%2F%2Fwww.youtube.com%2Fchannel%2FUC_x5XG1OV2P6uZZ5FSM9Ttw",
+              "host": ["{{baseUrl}}"],
+              "path": [
+                "raw-youtube-video",
+                "channel",
+                "https://www.youtube.com/channel/UC_x5XG1OV2P6uZZ5FSM9Ttw"
+              ]
+            },
+            "description": "채널 URL로 해당 채널의 모든 비디오를 조회합니다."
+          }
+        },
+        {
+          "name": "1.7 비디오 생성",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"video_id\": \"dQw4w9WgXcQ\",\n  \"title\": \"새로운 비디오 제목\",\n  \"url\": \"https://www.youtube.com/watch?v=dQw4w9WgXcQ\",\n  \"description\": \"새로운 비디오 설명\",\n  \"upload_date\": \"2024-01-01\",\n  \"duration\": 3600,\n  \"view_count\": 1000000,\n  \"channel_url\": \"https://www.youtube.com/channel/UC_x5XG1OV2P6uZZ5FSM9Ttw\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/raw-youtube-video",
+              "host": ["{{baseUrl}}"],
+              "path": ["raw-youtube-video"]
+            },
+            "description": "새로운 YouTube 비디오 정보를 생성합니다."
+          }
+        },
+        {
+          "name": "1.8 비디오 일괄 생성",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "[\n  {\n    \"video_id\": \"dQw4w9WgXcQ\",\n    \"title\": \"비디오 1\",\n    \"url\": \"https://www.youtube.com/watch?v=dQw4w9WgXcQ\",\n    \"channel_url\": \"https://www.youtube.com/channel/UC_x5XG1OV2P6uZZ5FSM9Ttw\"\n  },\n  {\n    \"video_id\": \"abc123def\",\n    \"title\": \"비디오 2\",\n    \"url\": \"https://www.youtube.com/watch?v=abc123def\",\n    \"channel_url\": \"https://www.youtube.com/channel/UC_x5XG1OV2P6uZZ5FSM9Ttw\"\n  }\n]"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/raw-youtube-video/bulk",
+              "host": ["{{baseUrl}}"],
+              "path": ["raw-youtube-video", "bulk"]
+            },
+            "description": "여러 YouTube 비디오 정보를 일괄 생성합니다."
+          }
+        },
+        {
+          "name": "1.9 비디오 수정",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"수정된 비디오 제목\",\n  \"description\": \"수정된 비디오 설명\",\n  \"view_count\": 1500000\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/raw-youtube-video/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["raw-youtube-video", "1"]
+            },
+            "description": "ID로 특정 비디오 정보를 수정합니다."
+          }
+        },
+        {
+          "name": "1.10 Video ID로 비디오 수정",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Video ID로 수정된 제목\",\n  \"view_count\": 2000000\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/raw-youtube-video/video/dQw4w9WgXcQ",
+              "host": ["{{baseUrl}}"],
+              "path": ["raw-youtube-video", "video", "dQw4w9WgXcQ"]
+            },
+            "description": "YouTube Video ID로 비디오 정보를 수정합니다."
+          }
+        },
+        {
+          "name": "1.11 비디오 생성 또는 수정",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"생성 또는 수정된 제목\",\n  \"description\": \"생성 또는 수정된 설명\",\n  \"channel_url\": \"https://www.youtube.com/channel/UC_x5XG1OV2P6uZZ5FSM9Ttw\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/raw-youtube-video/video/dQw4w9WgXcQ",
+              "host": ["{{baseUrl}}"],
+              "path": ["raw-youtube-video", "video", "dQw4w9WgXcQ"]
+            },
+            "description": "Video ID로 비디오를 생성하거나 수정합니다."
+          }
+        },
+        {
+          "name": "1.12 스크립트 수집 상태 표시",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"success\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/raw-youtube-video/video/dQw4w9WgXcQ/mark-collected",
+              "host": ["{{baseUrl}}"],
+              "path": [
+                "raw-youtube-video",
+                "video",
+                "dQw4w9WgXcQ",
+                "mark-collected"
+              ]
+            },
+            "description": "비디오의 스크립트 수집 상태를 표시합니다."
+          }
+        },
+        {
+          "name": "1.13 ID로 비디오 삭제",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/raw-youtube-video/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["raw-youtube-video", "1"]
+            },
+            "description": "ID로 특정 비디오를 삭제합니다."
+          }
+        },
+        {
+          "name": "1.14 Video ID로 비디오 삭제",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/raw-youtube-video/video/dQw4w9WgXcQ",
+              "host": ["{{baseUrl}}"],
+              "path": ["raw-youtube-video", "video", "dQw4w9WgXcQ"]
+            },
+            "description": "YouTube Video ID로 비디오를 삭제합니다."
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Summary Data",
+      "item": [
+        {
+          "name": "2.1 모든 요약 데이터 조회",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/summary-data",
+              "host": ["{{baseUrl}}"],
+              "path": ["summary-data"]
+            },
+            "description": "모든 요약 데이터를 조회합니다."
+          }
+        },
+        {
+          "name": "2.2 ID로 요약 데이터 조회",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/summary-data/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["summary-data", "1"]
+            },
+            "description": "ID로 특정 요약 데이터를 조회합니다."
+          }
+        },
+        {
+          "name": "2.3 Video ID로 요약 데이터 조회",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/summary-data/video/dQw4w9WgXcQ",
+              "host": ["{{baseUrl}}"],
+              "path": ["summary-data", "video", "dQw4w9WgXcQ"]
+            },
+            "description": "Video ID로 요약 데이터를 조회합니다."
+          }
+        },
+        {
+          "name": "2.4 요약 데이터 생성",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"video_id\": \"dQw4w9WgXcQ\",\n  \"summary_content\": \"이 비디오는...\",\n  \"summary_type\": \"general\",\n  \"prompt_version_code\": \"v1.0\",\n  \"word_count\": 500,\n  \"processing_time\": 30\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/summary-data",
+              "host": ["{{baseUrl}}"],
+              "path": ["summary-data"]
+            },
+            "description": "새로운 요약 데이터를 생성합니다."
+          }
+        },
+        {
+          "name": "2.5 요약 데이터 수정",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"summary_content\": \"수정된 요약 내용...\",\n  \"word_count\": 600\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/summary-data/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["summary-data", "1"]
+            },
+            "description": "ID로 특정 요약 데이터를 수정합니다."
+          }
+        },
+        {
+          "name": "2.6 Video ID로 요약 데이터 수정",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"summary_content\": \"Video ID로 수정된 요약 내용...\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/summary-data/video/dQw4w9WgXcQ",
+              "host": ["{{baseUrl}}"],
+              "path": ["summary-data", "video", "dQw4w9WgXcQ"]
+            },
+            "description": "Video ID로 요약 데이터를 수정합니다."
+          }
+        },
+        {
+          "name": "2.7 요약 데이터 생성 또는 수정",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"summary_content\": \"생성 또는 수정된 요약 내용...\",\n  \"summary_type\": \"detailed\",\n  \"prompt_version_code\": \"v1.1\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/summary-data/video/dQw4w9WgXcQ",
+              "host": ["{{baseUrl}}"],
+              "path": ["summary-data", "video", "dQw4w9WgXcQ"]
+            },
+            "description": "Video ID로 요약 데이터를 생성하거나 수정합니다."
+          }
+        },
+        {
+          "name": "2.8 ID로 요약 데이터 삭제",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/summary-data/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["summary-data", "1"]
+            },
+            "description": "ID로 특정 요약 데이터를 삭제합니다."
+          }
+        },
+        {
+          "name": "2.9 Video ID로 요약 데이터 삭제",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/summary-data/video/dQw4w9WgXcQ",
+              "host": ["{{baseUrl}}"],
+              "path": ["summary-data", "video", "dQw4w9WgXcQ"]
+            },
+            "description": "Video ID로 요약 데이터를 삭제합니다."
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Summary Generate",
+      "item": [
+        {
+          "name": "3.1 요약 생성",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"video_id\": \"dQw4w9WgXcQ\",\n  \"summary_type\": \"general\",\n  \"prompt_version_code\": \"v1.0\",\n  \"max_words\": 500\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/summary-generate",
+              "host": ["{{baseUrl}}"],
+              "path": ["summary-generate"]
+            },
+            "description": "YouTube 비디오의 스크립트를 기반으로 요약을 생성합니다."
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Summary Collection",
+      "item": [
+        {
+          "name": "4.1 컬렉션 요약 생성",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"collection_name\": \"프로그래밍 튜토리얼\",\n  \"video_ids\": [\"dQw4w9WgXcQ\", \"abc123def\"],\n  \"summary_type\": \"collection\",\n  \"prompt_version_code\": \"v1.0\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/summary-collection/generate",
+              "host": ["{{baseUrl}}"],
+              "path": ["summary-collection", "generate"]
+            },
+            "description": "여러 비디오의 요약을 기반으로 컬렉션 요약을 생성합니다."
+          }
+        },
+        {
+          "name": "4.2 모든 컬렉션 요약 조회",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/summary-collection",
+              "host": ["{{baseUrl}}"],
+              "path": ["summary-collection"]
+            },
+            "description": "모든 컬렉션 요약을 조회합니다."
+          }
+        },
+        {
+          "name": "4.3 ID로 컬렉션 요약 조회",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/summary-collection/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["summary-collection", "1"]
+            },
+            "description": "ID로 특정 컬렉션 요약을 조회합니다."
+          }
+        },
+        {
+          "name": "4.4 컬렉션 요약 삭제",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/summary-collection/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["summary-collection", "1"]
+            },
+            "description": "ID로 특정 컬렉션 요약을 삭제합니다."
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Seed Data YouTube Channel",
+      "item": [
+        {
+          "name": "5.1 모든 채널 조회",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/seed-data-youtube-channel",
+              "host": ["{{baseUrl}}"],
+              "path": ["seed-data-youtube-channel"]
+            },
+            "description": "모든 YouTube 채널 정보를 조회합니다."
+          }
+        },
+        {
+          "name": "5.2 활성 채널 조회",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/seed-data-youtube-channel/active",
+              "host": ["{{baseUrl}}"],
+              "path": ["seed-data-youtube-channel", "active"]
+            },
+            "description": "활성화된 YouTube 채널들을 조회합니다."
+          }
+        },
+        {
+          "name": "5.3 ID로 채널 조회",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/seed-data-youtube-channel/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["seed-data-youtube-channel", "1"]
+            },
+            "description": "ID로 특정 채널을 조회합니다."
+          }
+        },
+        {
+          "name": "5.4 채널 URL로 채널 조회",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/seed-data-youtube-channel/channel/https%3A%2F%2Fwww.youtube.com%2Fchannel%2FUC_x5XG1OV2P6uZZ5FSM9Ttw",
+              "host": ["{{baseUrl}}"],
+              "path": [
+                "seed-data-youtube-channel",
+                "channel",
+                "https://www.youtube.com/channel/UC_x5XG1OV2P6uZZ5FSM9Ttw"
+              ]
+            },
+            "description": "채널 URL로 특정 채널을 조회합니다."
+          }
+        },
+        {
+          "name": "5.5 채널 생성",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"channel_url\": \"https://www.youtube.com/channel/UC_x5XG1OV2P6uZZ5FSM9Ttw\",\n  \"channel_name\": \"Google Developers\",\n  \"description\": \"Google Developers 공식 채널\",\n  \"is_active\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/seed-data-youtube-channel",
+              "host": ["{{baseUrl}}"],
+              "path": ["seed-data-youtube-channel"]
+            },
+            "description": "새로운 YouTube 채널 정보를 생성합니다."
+          }
+        },
+        {
+          "name": "5.6 채널 수정",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"channel_name\": \"수정된 채널명\",\n  \"description\": \"수정된 채널 설명\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/seed-data-youtube-channel/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["seed-data-youtube-channel", "1"]
+            },
+            "description": "ID로 특정 채널 정보를 수정합니다."
+          }
+        },
+        {
+          "name": "5.7 채널 URL로 채널 수정",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"channel_name\": \"URL로 수정된 채널명\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/seed-data-youtube-channel/channel/https%3A%2F%2Fwww.youtube.com%2Fchannel%2FUC_x5XG1OV2P6uZZ5FSM9Ttw",
+              "host": ["{{baseUrl}}"],
+              "path": [
+                "seed-data-youtube-channel",
+                "channel",
+                "https://www.youtube.com/channel/UC_x5XG1OV2P6uZZ5FSM9Ttw"
+              ]
+            },
+            "description": "채널 URL로 채널 정보를 수정합니다."
+          }
+        },
+        {
+          "name": "5.8 채널 생성 또는 수정",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"channel_name\": \"생성 또는 수정된 채널명\",\n  \"description\": \"생성 또는 수정된 설명\",\n  \"is_active\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/seed-data-youtube-channel/channel/https%3A%2F%2Fwww.youtube.com%2Fchannel%2FUC_x5XG1OV2P6uZZ5FSM9Ttw",
+              "host": ["{{baseUrl}}"],
+              "path": [
+                "seed-data-youtube-channel",
+                "channel",
+                "https://www.youtube.com/channel/UC_x5XG1OV2P6uZZ5FSM9Ttw"
+              ]
+            },
+            "description": "채널 URL로 채널을 생성하거나 수정합니다."
+          }
+        },
+        {
+          "name": "5.9 채널 활성화 상태 토글",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/seed-data-youtube-channel/1/toggle-active",
+              "host": ["{{baseUrl}}"],
+              "path": ["seed-data-youtube-channel", "1", "toggle-active"]
+            },
+            "description": "채널의 활성화 상태를 토글합니다."
+          }
+        },
+        {
+          "name": "5.10 ID로 채널 삭제",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/seed-data-youtube-channel/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["seed-data-youtube-channel", "1"]
+            },
+            "description": "ID로 특정 채널을 삭제합니다."
+          }
+        },
+        {
+          "name": "5.11 채널 URL로 채널 삭제",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/seed-data-youtube-channel/channel/https%3A%2F%2Fwww.youtube.com%2Fchannel%2FUC_x5XG1OV2P6uZZ5FSM9Ttw",
+              "host": ["{{baseUrl}}"],
+              "path": [
+                "seed-data-youtube-channel",
+                "channel",
+                "https://www.youtube.com/channel/UC_x5XG1OV2P6uZZ5FSM9Ttw"
+              ]
+            },
+            "description": "채널 URL로 채널을 삭제합니다."
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. Prompt Management",
+      "item": [
+        {
+          "name": "6.1 모든 프롬프트 조회",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/prompt-management",
+              "host": ["{{baseUrl}}"],
+              "path": ["prompt-management"]
+            },
+            "description": "모든 프롬프트를 조회합니다."
+          }
+        },
+        {
+          "name": "6.2 특정 버전 프롬프트 조회",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/prompt-management?prompt_version=v1.0",
+              "host": ["{{baseUrl}}"],
+              "path": ["prompt-management"],
+              "query": [
+                {
+                  "key": "prompt_version",
+                  "value": "v1.0"
+                }
+              ]
+            },
+            "description": "특정 버전의 프롬프트를 조회합니다."
+          }
+        },
+        {
+          "name": "6.3 프롬프트 생성 또는 수정",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"prompt_version\": \"v1.0\",\n  \"prompt_type\": \"summary\",\n  \"prompt_content\": \"다음 텍스트를 요약해주세요:\",\n  \"description\": \"일반 요약용 프롬프트\",\n  \"is_active\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/prompt-management/upsert",
+              "host": ["{{baseUrl}}"],
+              "path": ["prompt-management", "upsert"]
+            },
+            "description": "프롬프트를 생성하거나 수정합니다."
+          }
+        }
+      ]
+    },
+    {
+      "name": "7. Category Management",
+      "item": [
+        {
+          "name": "7.1 모든 활성화된 카테고리 조회",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/categories",
+              "host": ["{{baseUrl}}"],
+              "path": ["categories"]
+            },
+            "description": "모든 활성화된 카테고리를 조회합니다."
+          }
+        },
+        {
+          "name": "7.2 Level2 카테고리 조회",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/categories/level2?level1=기술",
+              "host": ["{{baseUrl}}"],
+              "path": ["categories", "level2"],
+              "query": [
+                {
+                  "key": "level1",
+                  "value": "기술"
+                }
+              ]
+            },
+            "description": "특정 level1에 해당하는 level2 카테고리들을 조회합니다."
+          }
+        },
+        {
+          "name": "7.3 Level3 카테고리 조회",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/categories/level3?level2=프로그래밍",
+              "host": ["{{baseUrl}}"],
+              "path": ["categories", "level3"],
+              "query": [
+                {
+                  "key": "level2",
+                  "value": "프로그래밍"
+                }
+              ]
+            },
+            "description": "특정 level2에 해당하는 level3 카테고리들을 조회합니다."
+          }
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Pre-request script for logging",
+          "console.log('Request URL:', pm.request.url.toString());",
+          "console.log('Request Method:', pm.request.method);"
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Test script for response validation",
+          "pm.test('Status code is 200 or 201', function () {",
+          "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+          "});",
+          "",
+          "pm.test('Response has valid structure', function () {",
+          "    const jsonData = pm.response.json();",
+          "    pm.expect(jsonData).to.be.an('object').or.to.be.an('array');",
+          "});",
+          "",
+          "pm.test('Response time is less than 5000ms', function () {",
+          "    pm.expect(pm.response.responseTime).to.be.below(5000);",
+          "});"
+        ]
+      }
+    }
+  ]
+}

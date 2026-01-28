@@ -1,0 +1,52 @@
+# TypeScript Coding Standards
+
+## Import Organization
+- Use absolute imports from `src/` root
+- Group imports: external libraries, internal modules, relative imports
+- Use named imports for better tree-shaking
+
+## Type Definitions
+- Always define interfaces for complex objects
+- Use `Record<string, unknown>` instead of `any` when possible
+- Prefer `interface` over `type` for object shapes
+- Use union types for discriminated unions
+
+## Entity Patterns
+- Use TypeORM decorators consistently
+- Include `created_at` and `updated_at` timestamps
+- Use proper column types (e.g., `VARCHAR(20)`, `TEXT`, `JSON`)
+- Add indexes for frequently queried columns
+
+## Repository Patterns
+- Extend base repository functionality
+- Use query builders for complex queries
+- Implement proper error handling
+- Use transactions for multi-step operations
+
+## Service Patterns
+- Inject dependencies via constructor
+- Use `@Injectable()` decorator
+- Handle errors with appropriate HTTP exceptions
+- Return typed responses
+
+## Controller Patterns
+- Use descriptive route paths
+- Implement proper HTTP status codes
+- Use DTOs for request/response validation
+- Add proper error handling
+
+## DTO Patterns
+- Use class-validator decorators
+- Include JSDoc comments for complex fields
+- Use optional properties with `?` when appropriate
+- Follow naming convention: `CreateEntityDto`, `UpdateEntityDto`
+
+## Error Handling
+- Use `BadRequestException` for validation errors
+- Use `NotFoundException` for missing resources
+- Use `InternalServerErrorException` for unexpected errors
+- Include descriptive error messages in Korean
+description:
+globs:
+alwaysApply: false
+---

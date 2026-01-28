@@ -1,0 +1,48 @@
+# =============================================================================
+# Artillery 점진적 부하 증가 테스트 설정
+# =============================================================================
+# 
+# 목적: 서버의 최대 처리량 한계를 찾기 위한 점진적 부하 증가 테스트
+# 
+# 실행 방법 (artillery 디렉토리에서):
+#   export STAGE_URL="http://your-stage-server.com"
+#   export FLIN_AUTH_TOKEN="your-auth-token"
+#   pnpm exec artillery run artillery-test-ramp.yml
+# 
+# 또는 프로젝트 루트에서:
+#   pnpm exec artillery run artillery/artillery-test-ramp.yml
+# 
+# =============================================================================
+
+config:
+  target: "{{ $processEnvironment.STAGE_URL }}"
+  
+  # 점진적 부하 증가: 초당 1개 → 50개까지 천천히 증가
+  phases:
+    - duration: 120  # 2분간 점진적 증가
+      arrivalRate: 1   # 초당 1개로 시작
+      rampTo: 50      # 초당 50개까지 증가
+      name: "Gradual Ramp Up"
+    
+    # 최대 부하 유지: 찾은 한계점에서 안정성 확인
+    - duration: 60
+      arrivalRate: 50
+      name: "Sustained Peak Load"
+
+  defaults:
+    headers:
+      X-Flin-Auth: "{{ $processEnvironment.FLIN_AUTH_TOKEN }}"
+  
+  processor: "./artillery-processor.js"
+  plugins:
+    expect: {}
+
+scenarios:
+  - name: "Gradual Load Increase Test"
+    weight: 100
+    flow:
+      - get:
+          url: "/youtube-video-info/7CPoGEs-Lt0?skipRawVideoInfoWhenCollected=true"
+          expect:
+            - statusCode: 200
+

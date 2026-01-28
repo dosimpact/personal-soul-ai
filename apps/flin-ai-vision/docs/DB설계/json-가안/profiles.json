@@ -1,0 +1,5 @@
+{
+  "job": "", // text
+  "interests": ["개발", "엔지니어링", "제품관리"], // jsonb
+  "inflow_channels": ["youtube", "instagram", "facebook"] // jsonb
+}

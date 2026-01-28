@@ -1,0 +1,54 @@
+{
+  "common": {
+    "loading": "로딩 중...",
+    "error": "오류",
+    "success": "성공",
+    "cancel": "취소",
+    "confirm": "확인",
+    "save": "저장",
+    "delete": "삭제",
+    "edit": "편집",
+    "back": "뒤로",
+    "next": "다음",
+    "previous": "이전",
+    "home": "홈",
+    "settings": "설정"
+  },
+  "navigation": {
+    "home": "홈",
+    "chat": "채팅",
+    "dashboard": "대시보드",
+    "landing": "랜딩",
+    "agent": "에이전트"
+  },
+  "auth": {
+    "login": "로그인",
+    "logout": "로그아웃",
+    "signup": "회원가입",
+    "email": "이메일",
+    "password": "비밀번호",
+    "forgotPassword": "비밀번호를 잊으셨나요?",
+    "rememberMe": "로그인 상태 유지"
+  },
+  "chat": {
+    "title": "AI 캐릭터 채팅",
+    "placeholder": "메시지를 입력하세요...",
+    "send": "전송",
+    "newChat": "새 채팅",
+    "chatHistory": "채팅 기록"
+  },
+  "landing": {
+    "heroTitle": "SaaSify로 워크플로우를 향상시키세요",
+    "heroDescription": "팀이 협업하고, 자동화하며, 뛰어난 결과를 제공할 수 있도록 도와주는 올인원 플랫폼입니다. 프로세스를 간소화하고 가장 중요한 것에 집중하세요.",
+    "primaryCTA": "무료 체험 시작",
+    "secondaryCTA": "데모 예약",
+    "features": {
+      "smartAutomation": "스마트 자동화",
+      "advancedAnalytics": "고급 분석",
+      "teamCollaboration": "팀 협업",
+      "enterpriseSecurity": "엔터프라이즈 보안",
+      "seamlessIntegration": "매끄러운 통합",
+      "support247": "24/7 지원"
+    }
+  }
+} 

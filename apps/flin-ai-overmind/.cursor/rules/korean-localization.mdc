@@ -1,0 +1,52 @@
+# Korean Localization Standards
+
+## Error Messages
+All error messages should be in Korean, following the pattern in [summary-collection.service.ts](mdc:src/youtube-summarizer/services/summary-collection.service.ts):
+
+```typescript
+throw new BadRequestException(
+  `해당 video_id(${videoId})의 raw 스크립트 정보가 없습니다.`
+);
+
+throw new BadRequestException(
+  "요약을 생성하기 전에 먼저 clone 액션을 실행해야 합니다."
+);
+
+throw new BadRequestException(
+  "요약 데이터를 생성할 수 없습니다."
+);
+```
+
+## Success Messages
+Follow the pattern in [ghost-publisher.controller.ts](mdc:src/publisher/ghost-publisher/ghost-publisher.controller.ts):
+
+```typescript
+return { message: "포스트가 성공적으로 삭제되었습니다." };
+```
+
+## Common Korean Phrases
+- "성공적으로" - Successfully
+- "실패했습니다" - Failed
+- "생성할 수 없습니다" - Cannot create
+- "조회에 실패했습니다" - Failed to retrieve
+- "업데이트되었습니다" - Updated
+- "삭제되었습니다" - Deleted
+
+## Field Names
+- Use English for field names in entities and DTOs
+- Use Korean for user-facing messages only
+- Keep technical terms in English
+
+## Documentation
+- Write README files in Korean
+- Include Korean examples in API documentation
+- Use Korean comments for complex business logic
+
+## Validation Messages
+- Use Korean for validation error messages
+- Keep field names in English for consistency
+- Provide clear, actionable error messages
+description:
+globs:
+alwaysApply: false
+---
